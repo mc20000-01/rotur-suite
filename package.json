@@ -23,8 +23,6 @@
     "build:all": "bash scripts/build.sh",
     "install:app": "node scripts/install.mjs",
     "install:all": "bash scripts/install.sh",
-    "dist:web": "electron-builder --linux AppImage --config build/builder.web.json",
-    "start:web": "electron apps/web/main.mjs",
     "dist:photos": "electron-builder --linux AppImage --config build/builder.photos.json",
     "start:photos": "electron apps/photos/main.mjs",
     "dist:sable": "electron-builder --linux AppImage --config build/builder.sable.json",

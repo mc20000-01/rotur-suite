@@ -14,7 +14,7 @@ desktop entry, so they launch from rofi or the app menu.
 | **Rotur Mail** | Read and send rMail (`mail.rotur.dev`). |
 | **Rotur Beam** | Send files straight between your own devices over WebRTC. |
 | **Rotur Gate** | Create and manage short links on `gate.rotur.dev`. |
-| **Rotur Web** | A thin window around Rotur's other web apps (Photos, Sable, originChats, pounce, reel, forums, embed, devFund, connect, git, place, games, gifs, Authenticator). |
+| **Rotur Photos, Sable, Authenticator, originChats, Pounce, Reel, Forums, Embed, devFund, Connect, GIT, Place, Games, Gifs** | Each of Rotur's other apps, built locally as its own desktop app with its own icon and window. |
 
 ## Shared layer
 
@@ -27,7 +27,8 @@ Every app uses the same base so they look and behave the same:
 - `shared/rotur.mjs` — auth (device-link sign-in), the shared session file, and the
   allowlisted service calls.
 - `shared/ofsf.mjs` — the originOS file-system client used by Drive and Notes.
-- `shared/rotur-apps.mjs` — the list of web apps wrapped by Rotur Web.
+- `shared/rotur-apps.mjs` — the metadata for Rotur's other apps, each built as its own
+  desktop app under `apps/<slug>/`.
 - `shared/menu.mjs` — the shared application menu.
 
 ## Sign-in and permissions
@@ -66,7 +67,7 @@ npm run start:notes
 npm run start:mail
 npm run start:beam
 npm run start:gate
-npm run start:web -- --app=photos
+npm run start:sable
 ```
 
 ## Rotur Drive
