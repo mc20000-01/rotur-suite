@@ -1,0 +1,37 @@
+{
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/mail/main.mjs",
+    "desktopName": "rotur-mail.desktop"
+  },
+  "directories": {
+    "output": "dist/mail"
+  },
+  "files": [
+    "apps/mail/**/*",
+    "shared/**/*",
+    "build/mail/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Utility",
+    "executableName": "rotur-mail",
+    "icon": "build/mail/icon.png",
+    "synopsis": "rMail for your Rotur account",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Mail",
+        "Comment": "Read and send rMail with your Rotur account",
+        "Categories": "Utility;Network;",
+        "Keywords": "rotur;mail;rmail;email;"
+      }
+    },
+    "syncDesktopName": true
+  },
+  "appId": "dev.rotur.mail",
+  "productName": "Rotur Mail",
+  "artifactName": "RoturMail.AppImage"
+}

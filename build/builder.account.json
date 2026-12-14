@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.account",
+  "productName": "Rotur Account",
+  "artifactName": "RoturAccount.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/account/main.mjs",
+    "desktopName": "rotur-account.desktop"
+  },
+  "directories": {
+    "output": "dist/account"
+  },
+  "files": [
+    "apps/account/**/*",
+    "shared/**/*",
+    "build/account/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-account",
+    "icon": "build/account/icon.png",
+    "synopsis": "Rotur account, token and API console",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Account",
+        "Comment": "Your Rotur account, token and API console",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;account;token;api;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

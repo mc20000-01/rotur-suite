@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; font-src 'self'"
+    />
+    <title>Rotur Account</title>
+    <link rel="stylesheet" href="../../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="view-signin" class="signin-screen" hidden>
+      <div class="card signin">
+        <div class="brand-row">
+          <img src="icon.png" alt="" />
+          <div>
+            <h1>Rotur Account</h1>
+            <p class="muted small">Your suite identity, token and API console</p>
+          </div>
+        </div>
+
+        <p class="lead">
+          Sign in with your real Rotur account. Approve a code on rotur.dev in any browser and this
+          app gets an account token — no password here, ever.
+        </p>
+
+        <button class="btn accent" id="start-signin">Sign in with Rotur</button>
+
+        <div class="code-panel" id="code-panel" hidden>
+          <div class="code-row">
+            <div>
+              <span class="label">Your code</span>
+              <strong id="link-code">------</strong>
+            </div>
+            <button class="btn ghost small" id="copy-code">Copy</button>
+          </div>
+          <ol class="steps">
+            <li>Open <strong>rotur.dev/link</strong> on this machine or your phone.</li>
+            <li>Enter the code above and approve <strong>Rotur Suite</strong>.</li>
+            <li>Come back here — it signs in on its own.</li>
+          </ol>
+          <div class="row gap">
+            <button class="btn accent" id="open-link">Open rotur.dev/link</button>
+            <button class="btn ghost" id="cancel-signin">Cancel</button>
+          </div>
+          <p class="status" id="signin-status">
+            <span class="spinner"></span>
+            <span id="signin-status-text">Waiting for approval…</span>
+          </p>
+        </div>
+
+        <p class="fineprint">No Rotur account? <a href="https://rotur.dev/auth?signup=1" data-external>Create one</a>.</p>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <header class="appbar">
+        <div class="brand">
+          <img src="icon.png" alt="" />
+          <div>
+            <strong>Rotur Account</strong>
+            <span id="version-label"></span>
+          </div>
+        </div>
+        <div class="appbar-right">
+          <span class="pill">api.rotur.dev</span>
+          <img id="avatar" class="avatar" alt="" hidden />
+          <button class="btn ghost small" id="sign-out">Sign out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <div class="card profile">
+            <img id="profile-pfp" class="pfp" alt="" hidden />
+            <div class="profile-text">
+              <div class="profile-name">
+                <h2 id="profile-name">—</h2>
+                <span class="handle" id="profile-handle"></span>
+              </div>
+              <p class="muted small" id="profile-bio"></p>
+              <a class="small" id="profile-link" href="#" data-external>Open profile on rotur.dev</a>
+            </div>
+            <button class="btn ghost small" id="refresh-profile">Refresh</button>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>This token</h3>
+              <dl class="facts">
+                <div><dt>Token</dt><dd id="fact-token">—</dd></div>
+                <div><dt>Kind</dt><dd id="fact-kind">—</dd></div>
+                <div><dt>Name</dt><dd id="fact-name">—</dd></div>
+                <div><dt>ID</dt><dd id="fact-id">—</dd></div>
+              </dl>
+              <h3>Permissions</h3>
+              <div class="chips" id="permission-chips"></div>
+              <a class="fineprint block" href="https://rotur.dev/account/apps" data-external>
+                Manage or revoke access on Rotur →
+              </a>
+            </div>
+
+            <div class="card">
+              <h3>API console</h3>
+              <div class="presets" id="presets">
+                <button class="btn ghost small" data-path="/v3/me">/v3/me</button>
+                <button class="btn ghost small" data-path="/v3/me/abilities">/v3/me/abilities</button>
+                <button class="btn ghost small" data-path="/v3/files/path-index">/v3/files/path-index</button>
+                <button class="btn ghost small" data-path="/v3/files/usage">/v3/files/usage</button>
+              </div>
+              <form class="request-row" id="request-form">
+                <span class="verb">GET</span>
+                <input id="request-path" value="/v3/me" spellcheck="false" autocomplete="off" />
+                <button class="btn accent small" type="submit">Send</button>
+              </form>
+              <div class="response-head">
+                <span id="response-status" class="badge">no request yet</span>
+                <span class="muted small" id="response-time"></span>
+              </div>
+              <pre id="response-body" class="response-body">Sign in and send a request.</pre>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../../shared/app.js" defer></script>
+    <script src="renderer.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+# ---------- secrets and local state (never commit) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+secrets/
+credentials*
+session.json
+*password*
+*passwd*
+drive-password
+*.token
+*.secret
+
+# ---------- databases and data dumps ----------
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+db/
+data/
+*.dump
+*.sql
+*.bak
+
+# ---------- local backups ----------
+backups/
+backup/
+*-backup/
+*-backup-*/
+drive-backups/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# ---------- build output ----------
+builds/*
+!builds/README.md
+!builds/.gitkeep
+node_modules/
+dist/
+out/
+release/
+*.AppImage
+*.AppImage.zsync
+*.blockmap
+*.snap
+*.deb
+*.rpm
+*.exe
+*.dmg
+*.log
+
+# ---------- editor / OS ----------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+
+# ---------- keep the packaging files that live beside output ----------
+!build/builder.*.json
+!build/*/icon.png

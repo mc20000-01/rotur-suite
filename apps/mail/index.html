@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; font-src 'self'"
+    />
+    <title>Rotur Mail</title>
+    <link rel="stylesheet" href="../../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="view-signin" class="signin-screen" hidden>
+      <div class="card signin">
+        <div class="brand-row">
+          <img src="icon.png" alt="" />
+          <div>
+            <h1>Rotur Mail</h1>
+            <p class="muted small">rMail for your Rotur account</p>
+          </div>
+        </div>
+        <p class="lead">Read and send rMail. Your Rotur sign-in is shared with the rest of the suite.</p>
+        <button class="btn accent" id="start-signin">Sign in with Rotur</button>
+        <div class="code-panel" id="code-panel" hidden>
+          <div class="code-row">
+            <div>
+              <span class="label">Your code</span>
+              <strong id="link-code">------</strong>
+            </div>
+            <button class="btn ghost small" id="copy-code">Copy</button>
+          </div>
+          <ol class="steps">
+            <li>Open <strong>rotur.dev/link</strong> on this machine or your phone.</li>
+            <li>Enter the code above and approve <strong>Rotur Suite</strong>.</li>
+            <li>Allow <strong>Mail</strong> so it can read and send rMail.</li>
+          </ol>
+          <div class="row gap">
+            <button class="btn accent" id="open-link">Open rotur.dev/link</button>
+            <button class="btn ghost" id="cancel-signin">Cancel</button>
+          </div>
+          <p class="status" id="signin-status">
+            <span class="spinner"></span>
+            <span id="signin-status-text">Waiting for approval…</span>
+          </p>
+        </div>
+        <p class="fineprint">No Rotur account? <a href="https://rotur.dev/auth?signup=1" data-external>Create one</a>.</p>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <header class="appbar">
+        <div class="brand">
+          <img src="icon.png" alt="" />
+          <div>
+            <strong>Rotur Mail</strong>
+            <span id="version-label"></span>
+          </div>
+        </div>
+        <div class="appbar-right">
+          <span class="pill" id="unread-pill">inbox</span>
+          <img id="avatar" class="avatar" alt="" hidden />
+          <button class="btn ghost small" id="sign-out">Sign out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <div class="toolbar">
+            <button class="btn accent small" id="compose">Compose</button>
+            <button class="btn ghost small" id="refresh">Refresh</button>
+            <span class="spacer"></span>
+            <span class="muted small" id="mail-meta"></span>
+          </div>
+
+          <div class="mail-split">
+            <aside class="card mail-side">
+              <div class="mailbox-tabs" id="mailbox-tabs"></div>
+            </aside>
+
+            <section class="card mail-list-card">
+              <div class="list" id="mail-list"></div>
+            </section>
+
+            <section class="card mail-read" id="mail-read">
+              <div class="empty-state"><p class="muted">Pick an rMail to read it here.</p></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="compose-modal" hidden>
+      <div class="modal card mail-compose">
+        <h2>New rMail</h2>
+        <label class="field">To <input id="compose-to" type="text" autocomplete="off" placeholder="username" /></label>
+        <label class="field">Subject <input id="compose-subject" type="text" autocomplete="off" placeholder="subject" /></label>
+        <label class="field">Message <textarea id="compose-body" rows="8" placeholder="Write your message…"></textarea></label>
+        <p class="error-text" id="compose-error" hidden></p>
+        <div class="row gap end">
+          <button class="btn ghost" id="compose-cancel">Cancel</button>
+          <button class="btn accent" id="compose-send">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../shared/app.js" defer></script>
+    <script src="renderer.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; font-src 'self'"
+    />
+    <title>Rotur Drive</title>
+    <link rel="stylesheet" href="../../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="view-signin" class="signin-screen" hidden>
+      <div class="card signin">
+        <div class="brand-row">
+          <img src="icon.png" alt="" />
+          <div>
+            <h1>Rotur Drive</h1>
+            <p class="muted small">Files in your Rotur account</p>
+          </div>
+        </div>
+
+        <p class="lead">
+          Drive keeps its files in the suite's folder on your Rotur account. Sign in once and every
+          suite app can use it.
+        </p>
+
+        <button class="btn accent" id="start-signin">Sign in with Rotur</button>
+
+        <div class="code-panel" id="code-panel" hidden>
+          <div class="code-row">
+            <div>
+              <span class="label">Your code</span>
+              <strong id="link-code">------</strong>
+            </div>
+            <button class="btn ghost small" id="copy-code">Copy</button>
+          </div>
+          <ol class="steps">
+            <li>Open <strong>rotur.dev/link</strong> on this machine or your phone.</li>
+            <li>Enter the code above and approve <strong>Rotur Suite</strong>.</li>
+            <li>Grant file access so Drive can read and write its folder.</li>
+          </ol>
+          <div class="row gap">
+            <button class="btn accent" id="open-link">Open rotur.dev/link</button>
+            <button class="btn ghost" id="cancel-signin">Cancel</button>
+          </div>
+          <p class="status" id="signin-status">
+            <span class="spinner"></span>
+            <span id="signin-status-text">Waiting for approval…</span>
+          </p>
+        </div>
+
+        <p class="fineprint">No Rotur account? <a href="https://rotur.dev/auth?signup=1" data-external>Create one</a>.</p>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <header class="appbar">
+        <div class="brand">
+          <img src="icon.png" alt="" />
+          <div>
+            <strong>Rotur Drive</strong>
+            <span id="version-label"></span>
+          </div>
+        </div>
+        <div class="appbar-right">
+          <span class="pill" id="mount-status">Not mounted</span>
+          <span class="pill">originOS files</span>
+          <img id="avatar" class="avatar" alt="" hidden />
+          <button class="btn ghost small" id="sign-out">Sign out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <div class="view-head">
+            <div>
+              <nav class="crumbs" id="crumbs"></nav>
+              <p class="muted small" id="drive-sub">—</p>
+            </div>
+            <div class="row gap">
+              <button class="btn ghost small" id="drive-lock">Lock</button>
+              <button class="btn ghost small" id="drive-mount">Mount</button>
+              <button class="btn ghost small" id="drive-sync">Sync</button>
+              <button class="btn ghost small" id="drive-lock-folder">Lock folder</button>
+              <button class="btn ghost small" id="drive-unlock-folder">Unlock folder</button>
+              <button class="btn ghost small" id="drive-settings">Settings</button>
+              <button class="btn ghost small" id="new-folder">New folder</button>
+              <button class="btn accent small" id="upload">Upload</button>
+            </div>
+          </div>
+
+          <div class="card notice" id="notice" hidden>
+            <div>
+              <strong id="notice-title">Rotur needs file access</strong>
+              <p class="muted small" id="notice-text"></p>
+            </div>
+            <button class="btn accent small" id="notice-action">Grant access</button>
+          </div>
+
+          <div class="card table-card">
+            <div class="empty" id="drive-empty" hidden>
+              <p><strong>This folder is empty.</strong></p>
+              <p class="muted small">Upload something and it lands in your Rotur drive.</p>
+            </div>
+            <table class="table" id="drive-table" hidden>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th class="col-size">Size</th>
+                  <th class="col-date">Modified</th>
+                  <th class="col-actions"></th>
+                </tr>
+              </thead>
+              <tbody id="drive-rows"></tbody>
+            </table>
+          </div>
+
+          <p class="muted small" id="drive-meta"></p>
+        </div>
+      </main>
+
+      <div class="modal-backdrop" id="editor-modal" hidden>
+        <div class="modal">
+          <h2 id="editor-title">Edit file</h2>
+          <textarea id="editor-body" class="note-body" spellcheck="false"></textarea>
+          <div class="modal-actions">
+            <button class="btn ghost" id="editor-cancel">Cancel</button>
+            <button class="btn accent" id="editor-save">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="folder-modal" hidden>
+      <div class="modal card">
+        <h2>New folder</h2>
+        <p class="muted small">Created inside the folder you are viewing.</p>
+        <input id="folder-name" type="text" autocomplete="off" placeholder="folder name" />
+        <p class="error-text" id="folder-error" hidden></p>
+        <div class="row gap end">
+          <button class="btn ghost" id="folder-cancel">Cancel</button>
+          <button class="btn accent" id="folder-create">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="settings-modal" hidden>
+      <div class="modal">
+        <h2>Settings</h2>
+        <label class="row gap"><input type="checkbox" id="set-backup-enabled" /> Enable hourly backups</label>
+        <label>Backup interval (hours): <input type="number" id="set-interval" min="1" max="24" value="1" /></label>
+        <label>Keep last N hourly backups: <input type="number" id="set-retention-hourly" min="1" max="50" value="4" /></label>
+        <label>Keep up to N milestone backups (large changes): <input type="number" id="set-retention-milestone" min="0" max="100" value="12" /></label>
+        <div class="row gap">
+          <button class="btn accent small" id="set-backup-now">Backup now</button>
+        </div>
+        <h3>Backups</h3>
+        <div id="backup-list" class="muted small"></div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="settings-close">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../shared/app.js" defer></script>
+    <script src="renderer.js" defer></script>
+  </body>
+</html>

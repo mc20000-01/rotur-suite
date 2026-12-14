@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; font-src 'self'"
+    />
+    <title>Rotur Gate</title>
+    <link rel="stylesheet" href="../../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="view-signin" class="signin-screen" hidden>
+      <div class="card signin">
+        <div class="brand-row">
+          <img src="icon.png" alt="" />
+          <div>
+            <h1>Rotur Gate</h1>
+            <p class="muted small">Short links on your Rotur account</p>
+          </div>
+        </div>
+        <p class="lead">Create and manage short links with gate.rotur.dev. Sign in with your shared Rotur account.</p>
+        <button class="btn accent" id="start-signin">Sign in with Rotur</button>
+        <div class="code-panel" id="code-panel" hidden>
+          <div class="code-row">
+            <div>
+              <span class="label">Your code</span>
+              <strong id="link-code">------</strong>
+            </div>
+            <button class="btn ghost small" id="copy-code">Copy</button>
+          </div>
+          <ol class="steps">
+            <li>Open <strong>rotur.dev/link</strong> on this machine or your phone.</li>
+            <li>Enter the code above and approve <strong>Rotur Suite</strong>.</li>
+          </ol>
+          <div class="row gap">
+            <button class="btn accent" id="open-link">Open rotur.dev/link</button>
+            <button class="btn ghost" id="cancel-signin">Cancel</button>
+          </div>
+          <p class="status" id="signin-status">
+            <span class="spinner"></span>
+            <span id="signin-status-text">Waiting for approval…</span>
+          </p>
+        </div>
+        <p class="fineprint">No Rotur account? <a href="https://rotur.dev/auth?signup=1" data-external>Create one</a>.</p>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <header class="appbar">
+        <div class="brand">
+          <img src="icon.png" alt="" />
+          <div>
+            <strong>Rotur Gate</strong>
+            <span id="version-label"></span>
+          </div>
+        </div>
+        <div class="appbar-right">
+          <span class="pill" id="gate-usage">—</span>
+          <img id="avatar" class="avatar" alt="" hidden />
+          <button class="btn ghost small" id="sign-out">Sign out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <div class="card gate-create">
+            <h2>New short link</h2>
+            <div class="toolbar">
+              <input id="new-destination" class="gate-input" type="text" placeholder="https://example.com/page" autocomplete="off" />
+              <button class="btn accent" id="create-link">Shorten</button>
+            </div>
+            <p class="error-text" id="create-error" hidden></p>
+          </div>
+
+          <div class="card gate-list-card">
+            <div class="list" id="link-list"></div>
+          </div>
+          <p class="muted small" id="gate-meta"></p>
+        </div>
+      </main>
+    </div>
+
+    <script src="../../shared/app.js" defer></script>
+    <script src="renderer.js" defer></script>
+  </body>
+</html>

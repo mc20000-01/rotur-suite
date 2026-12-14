@@ -1,0 +1,38 @@
+{
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/beam/main.mjs",
+    "desktopName": "rotur-beam.desktop"
+  },
+  "directories": {
+    "output": "dist/beam"
+  },
+  "files": [
+    "apps/beam/**/*",
+    "shared/**/*",
+    "node_modules/rotur-sdk/**/*",
+    "build/beam/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Utility",
+    "executableName": "rotur-beam",
+    "icon": "build/beam/icon.png",
+    "synopsis": "Send files between your Rotur devices",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Beam",
+        "Comment": "Send files directly between your Rotur devices over WebRTC",
+        "Categories": "Utility;Network;",
+        "Keywords": "rotur;beam;files;transfer;webrtc;"
+      }
+    },
+    "syncDesktopName": true
+  },
+  "appId": "dev.rotur.beam",
+  "productName": "Rotur Beam",
+  "artifactName": "RoturBeam.AppImage"
+}

@@ -1,0 +1,137 @@
+/* Rotur Notes additions on top of the shared theme. */
+.notes-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .notes-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.notes-list {
+  padding: 6px;
+  min-height: 240px;
+}
+
+.notes-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.note-item {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 8px 9px;
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: 1px;
+}
+
+.note-item:hover {
+  background: var(--panel-2);
+}
+
+.note-item.active {
+  background: var(--accent-soft);
+  border-color: #2d3a38;
+}
+
+.note-item-title {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-item-title.locked {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.note-item-date {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.notes-editor {
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  min-height: 340px;
+}
+
+.empty-editor {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.editor-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font: 600 16px/1.4 inherit;
+  padding: 4px 0 7px;
+  outline: none;
+}
+
+.title-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.note-body {
+  width: 100%;
+  min-height: 250px;
+  resize: vertical;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font: 13px/1.6 ui-monospace, "JetBrains Mono", "Cascadia Code", monospace;
+  padding: 11px;
+  outline: none;
+}
+
+.note-body:focus {
+  border-color: #3a3a3a;
+}
+
+.editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-color: #4a3d22;
+  background: #1e1a13;
+  flex-wrap: wrap;
+}

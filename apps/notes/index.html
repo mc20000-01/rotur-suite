@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; font-src 'self'"
+    />
+    <title>Rotur Notes</title>
+    <link rel="stylesheet" href="../../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="view-signin" class="signin-screen" hidden>
+      <div class="card signin">
+        <div class="brand-row">
+          <img src="icon.png" alt="" />
+          <div>
+            <h1>Rotur Notes</h1>
+            <p class="muted small">Notes in your Rotur drive, encrypted when you want</p>
+          </div>
+        </div>
+
+        <p class="lead">
+          Notes are stored in <strong>appdata</strong> inside your Rotur drive, so every suite app
+          can find them. Turn on encryption per note to lock its name and contents with a password.
+        </p>
+
+        <button class="btn accent" id="start-signin">Sign in with Rotur</button>
+
+        <div class="code-panel" id="code-panel" hidden>
+          <div class="code-row">
+            <div>
+              <span class="label">Your code</span>
+              <strong id="link-code">------</strong>
+            </div>
+            <button class="btn ghost small" id="copy-code">Copy</button>
+          </div>
+          <ol class="steps">
+            <li>Open <strong>rotur.dev/link</strong> on this machine or your phone.</li>
+            <li>Enter the code above and approve <strong>Rotur Suite</strong>.</li>
+            <li>Allow <strong>Files</strong> so Notes can reach its folder.</li>
+          </ol>
+          <div class="row gap">
+            <button class="btn accent" id="open-link">Open rotur.dev/link</button>
+            <button class="btn ghost" id="cancel-signin">Cancel</button>
+          </div>
+          <p class="status" id="signin-status">
+            <span class="spinner"></span>
+            <span id="signin-status-text">Waiting for approval…</span>
+          </p>
+        </div>
+
+        <p class="fineprint">No Rotur account? <a href="https://rotur.dev/auth?signup=1" data-external>Create one</a>.</p>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <header class="appbar">
+        <div class="brand">
+          <img src="icon.png" alt="" />
+          <div>
+            <strong>Rotur Notes</strong>
+            <span id="version-label"></span>
+          </div>
+        </div>
+        <div class="appbar-right">
+          <span class="pill">drive/appdata</span>
+          <img id="avatar" class="avatar" alt="" hidden />
+          <button class="btn ghost small" id="sign-out">Sign out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="content-inner">
+          <div class="view-head">
+            <div>
+              <h1>Notes</h1>
+              <p class="muted small" id="notes-status">Encryption is off until you set a password.</p>
+            </div>
+            <div class="row gap">
+              <button class="btn ghost small" id="notes-lock" hidden>Lock vault</button>
+              <button class="btn accent small" id="note-new">New note</button>
+            </div>
+          </div>
+
+          <div class="card notice" id="notice" hidden>
+            <div>
+              <strong id="notice-title">Rotur needs file access</strong>
+              <p class="muted small" id="notice-text"></p>
+            </div>
+            <button class="btn accent small" id="notice-action">Grant access</button>
+          </div>
+
+          <div class="notes-layout">
+            <div class="card notes-list">
+              <ul id="notes-items"></ul>
+              <p class="empty small muted" id="notes-empty">No notes yet.</p>
+            </div>
+
+            <div class="card notes-editor" id="notes-editor" hidden>
+              <div class="editor-top">
+                <input
+                  id="note-title"
+                  class="title-input"
+                  placeholder="Untitled note"
+                  maxlength="200"
+                  autocomplete="off"
+                />
+                <label class="switch" title="Encrypt this note's name and contents with your password">
+                  <input type="checkbox" id="note-encrypt" />
+                  <span class="track"></span>
+                  <span class="switch-text">Encrypted</span>
+                </label>
+              </div>
+              <textarea id="note-body" class="note-body" placeholder="Write something…" spellcheck="false"></textarea>
+              <div class="editor-foot">
+                <span class="muted small" id="note-hint"></span>
+                <div class="row gap">
+                  <button class="btn ghost small danger" id="note-delete">Delete</button>
+                  <button class="btn accent small" id="note-save">Save</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card notes-editor empty-editor" id="notes-placeholder">
+              <p class="muted">Select a note, or create one.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="pw-modal" hidden>
+      <div class="modal card">
+        <h2 id="pw-title">Password</h2>
+        <p class="muted small" id="pw-message"></p>
+        <input id="pw-input" type="password" autocomplete="off" placeholder="Password" />
+        <p class="error-text" id="pw-error" hidden></p>
+        <div class="row gap end">
+          <button class="btn ghost" id="pw-cancel">Cancel</button>
+          <button class="btn accent" id="pw-ok">Unlock</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../shared/app.js" defer></script>
+    <script src="renderer.js" defer></script>
+  </body>
+</html>

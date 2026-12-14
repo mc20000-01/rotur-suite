@@ -1,0 +1,37 @@
+{
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/gate/main.mjs",
+    "desktopName": "rotur-gate.desktop"
+  },
+  "directories": {
+    "output": "dist/gate"
+  },
+  "files": [
+    "apps/gate/**/*",
+    "shared/**/*",
+    "build/gate/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Utility",
+    "executableName": "rotur-gate",
+    "icon": "build/gate/icon.png",
+    "synopsis": "Short links on your Rotur account",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Gate",
+        "Comment": "Create and manage short links with gate.rotur.dev",
+        "Categories": "Utility;Network;",
+        "Keywords": "rotur;gate;links;url;shortener;"
+      }
+    },
+    "syncDesktopName": true
+  },
+  "appId": "dev.rotur.gate",
+  "productName": "Rotur Gate",
+  "artifactName": "RoturGate.AppImage"
+}

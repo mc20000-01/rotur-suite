@@ -1,0 +1,4 @@
+/* Rotur Account uses the shared theme; only small overrides live here. */
+.profile .btn {
+  margin-left: auto;
+}

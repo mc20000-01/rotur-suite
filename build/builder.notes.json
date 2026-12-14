@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.notes",
+  "productName": "Rotur Notes",
+  "artifactName": "RoturNotes.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/notes/main.mjs",
+    "desktopName": "rotur-notes.desktop"
+  },
+  "directories": {
+    "output": "dist/notes"
+  },
+  "files": [
+    "apps/notes/**/*",
+    "shared/**/*",
+    "build/notes/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Utility",
+    "executableName": "rotur-notes",
+    "icon": "build/notes/icon.png",
+    "synopsis": "Encrypted notes in your Rotur drive",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Notes",
+        "Comment": "Notes with optional password encryption, stored in your Rotur drive",
+        "Categories": "Utility;TextEditor;",
+        "Keywords": "rotur;notes;encrypted;password;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

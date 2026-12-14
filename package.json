@@ -1,0 +1,37 @@
+{
+  "name": "rotur-suite",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A suite of native desktop apps for Rotur: Account, Drive, Notes, Mail, Beam and Gate, sharing one Rotur sign-in.",
+  "type": "module",
+  "main": "apps/account/main.mjs",
+  "scripts": {
+    "start": "electron apps/account/main.mjs",
+    "start:account": "electron apps/account/main.mjs",
+    "start:drive": "electron apps/drive/main.mjs",
+    "start:notes": "electron apps/notes/main.mjs",
+    "start:mail": "electron apps/mail/main.mjs",
+    "start:beam": "electron apps/beam/main.mjs",
+    "start:gate": "electron apps/gate/main.mjs",
+    "dist": "npm run dist:account && npm run dist:drive && npm run dist:notes && npm run dist:mail && npm run dist:beam && npm run dist:gate && npm run dist:web",
+    "dist:account": "electron-builder --linux AppImage --config build/builder.account.json",
+    "dist:drive": "electron-builder --linux AppImage --config build/builder.drive.json",
+    "dist:notes": "electron-builder --linux AppImage --config build/builder.notes.json",
+    "dist:mail": "electron-builder --linux AppImage --config build/builder.mail.json",
+    "dist:beam": "electron-builder --linux AppImage --config build/builder.beam.json",
+    "dist:gate": "electron-builder --linux AppImage --config build/builder.gate.json",
+    "build:all": "bash scripts/build.sh",
+    "install:app": "node scripts/install.mjs",
+    "install:all": "bash scripts/install.sh",
+    "dist:web": "electron-builder --linux AppImage --config build/builder.web.json",
+    "start:web": "electron apps/web/main.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "fuse-native": "^2.2.6",
+    "rotur-sdk": "^3.16.0"
+  }
+}

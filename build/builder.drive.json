@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.drive",
+  "productName": "Rotur Drive",
+  "artifactName": "RoturDrive.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/drive/main.mjs",
+    "desktopName": "rotur-drive.desktop"
+  },
+  "directories": {
+    "output": "dist/drive"
+  },
+  "files": [
+    "apps/drive/**/*",
+    "shared/**/*",
+    "build/drive/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-drive",
+    "icon": "build/drive/icon.png",
+    "synopsis": "Files in your Rotur account",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Drive",
+        "Comment": "Your Rotur app's files and folders",
+        "Categories": "Network;FileManager;Utility;",
+        "Keywords": "rotur;drive;files;storage;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

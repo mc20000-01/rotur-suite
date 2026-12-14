@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.web",
+  "productName": "Rotur Web",
+  "artifactName": "RoturWeb.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/web/main.mjs",
+    "desktopName": "rotur-web.desktop"
+  },
+  "directories": {
+    "output": "dist/web"
+  },
+  "files": [
+    "apps/web/**/*",
+    "shared/**/*",
+    "build/web/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-web",
+    "icon": "build/web/icon.png",
+    "synopsis": "Rotur's web apps in their own windows",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Web",
+        "Comment": "Open one of Rotur's web apps in its own window",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;web;apps;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}
