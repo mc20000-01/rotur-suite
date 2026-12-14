@@ -14,7 +14,9 @@
     "apps/embed/**/*",
     "shared/**/*",
     "build/embed/icon.png",
-    "package.json"
+    "apps/embed/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

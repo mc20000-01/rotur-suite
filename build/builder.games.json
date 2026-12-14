@@ -14,7 +14,9 @@
     "apps/games/**/*",
     "shared/**/*",
     "build/games/icon.png",
-    "package.json"
+    "apps/games/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

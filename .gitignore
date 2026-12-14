@@ -76,3 +76,7 @@ __pycache__/
 
 # local handoff notes
 out.md
+
+# Built web-app sources / bundles
+build/src/
+apps/*/webdist/

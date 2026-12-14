@@ -1,0 +1,6 @@
+{
+  "name": "photos",
+  "kind": "webdist",
+  "main": "apps/photos/main.mjs",
+  "webdist": "apps/photos/webdist/index.html"
+}

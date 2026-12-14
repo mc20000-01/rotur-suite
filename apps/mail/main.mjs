@@ -62,11 +62,11 @@ function createWindow() {
 ipcMain.handle('mail:request', (_event, method, rmailPath, params) =>
   mailRequest(method || 'GET', rmailPath, params || {}));
 
-const gotLock = app.requestSingleInstanceLock();
+const gotLock = process.env.ROTUR_TEST === '1' ? true : app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
-  app.on('second-instance', () => {
+  if (process.env.ROTUR_TEST !== '1') app.on('second-instance', () => {
     if (window) { if (window.isMinimized()) window.restore(); window.focus(); }
   });
   app.whenReady().then(() => {

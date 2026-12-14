@@ -1,0 +1,6 @@
+{
+  "name": "mail",
+  "kind": "native",
+  "main": "apps/mail/main.mjs",
+  "webdist": null
+}

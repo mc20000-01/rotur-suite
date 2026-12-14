@@ -14,7 +14,9 @@
     "apps/pounce/**/*",
     "shared/**/*",
     "build/pounce/icon.png",
-    "package.json"
+    "apps/pounce/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

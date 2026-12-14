@@ -1,0 +1,6 @@
+{
+  "name": "drive",
+  "kind": "native",
+  "main": "apps/drive/main.mjs",
+  "webdist": null
+}

@@ -14,7 +14,9 @@
     "apps/git/**/*",
     "shared/**/*",
     "build/git/icon.png",
-    "package.json"
+    "apps/git/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

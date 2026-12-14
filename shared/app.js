@@ -184,12 +184,18 @@ window.SuiteAuth = (function () {
       });
     }
 
-    if (await window.roturSuite.signedIn()) {
-      profile = null;
-      showApp();
-      await handlers.onSignedIn?.();
-    } else {
+    try {
+      if (await window.roturSuite.signedIn()) {
+        profile = null;
+        showApp();
+        await handlers.onSignedIn?.();
+      } else {
+        showSignin();
+      }
+    } catch (error) {
+      console.error('[SuiteAuth] init failed', error);
       showSignin();
+      setStatus(String(error?.message || error), 'error');
     }
   }
 

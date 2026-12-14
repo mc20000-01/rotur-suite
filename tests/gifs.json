@@ -1,0 +1,6 @@
+{
+  "name": "gifs",
+  "kind": "wrapper",
+  "main": "apps/gifs/main.mjs",
+  "webdist": null
+}

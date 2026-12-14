@@ -1,0 +1,6 @@
+{
+  "name": "gate",
+  "kind": "native",
+  "main": "apps/gate/main.mjs",
+  "webdist": null
+}

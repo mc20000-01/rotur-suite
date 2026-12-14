@@ -14,7 +14,9 @@
     "apps/place/**/*",
     "shared/**/*",
     "build/place/icon.png",
-    "package.json"
+    "apps/place/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

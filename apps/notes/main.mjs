@@ -69,11 +69,11 @@ ipcMain.handle('notes:delete', (_event, id) => deleteNote(id));
 ipcMain.handle('notes:vault', () => vaultStatus());
 ipcMain.handle('notes:unlock', (_event, password) => unlock(password));
 ipcMain.handle('notes:lock', (_event, password) => lockVault(password));
-const gotLock = app.requestSingleInstanceLock();
+const gotLock = process.env.ROTUR_TEST === '1' ? true : app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
-  app.on('second-instance', () => {
+  if (process.env.ROTUR_TEST !== '1') app.on('second-instance', () => {
     if (window) {
       if (window.isMinimized()) window.restore();
       window.focus();

@@ -1,0 +1,6 @@
+{
+  "name": "connect",
+  "kind": "webdist",
+  "main": "apps/connect/main.mjs",
+  "webdist": "apps/connect/webdist/index.html"
+}

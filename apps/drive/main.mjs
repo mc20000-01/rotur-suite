@@ -159,11 +159,11 @@ ipcMain.handle('drive:lockFolder', (_event, folder) => lockFolder(folder));
 ipcMain.handle('drive:unlockFolder', (_event, folder) => unlockFolder(folder));
 ipcMain.handle('drive:readBytes', (_event, id, folder) => readDriveFileBytes(id, folder));
 ipcMain.handle('drive:saveText', (_event, name, content, folder) => saveTextFile(name, content, folder));
-const gotLock = app.requestSingleInstanceLock();
+const gotLock = process.env.ROTUR_TEST === '1' ? true : app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
-  app.on('second-instance', () => {
+  if (process.env.ROTUR_TEST !== '1') app.on('second-instance', () => {
     if (!window) createWindow();
     else {
       window.show();

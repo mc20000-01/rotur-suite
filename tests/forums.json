@@ -1,0 +1,6 @@
+{
+  "name": "forums",
+  "kind": "webdist",
+  "main": "apps/forums/main.mjs",
+  "webdist": "apps/forums/webdist/index.html"
+}

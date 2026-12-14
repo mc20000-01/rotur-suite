@@ -1,0 +1,6 @@
+{
+  "name": "place",
+  "kind": "webdist",
+  "main": "apps/place/main.mjs",
+  "webdist": "apps/place/webdist/index.html"
+}

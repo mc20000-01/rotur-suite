@@ -1,0 +1,6 @@
+{
+  "name": "account",
+  "kind": "native",
+  "main": "apps/account/main.mjs",
+  "webdist": null
+}

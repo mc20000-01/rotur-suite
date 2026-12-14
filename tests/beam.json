@@ -1,0 +1,6 @@
+{
+  "name": "beam",
+  "kind": "native",
+  "main": "apps/beam/main.mjs",
+  "webdist": null
+}

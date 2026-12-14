@@ -14,7 +14,9 @@
     "apps/sable/**/*",
     "shared/**/*",
     "build/sable/icon.png",
-    "package.json"
+    "apps/sable/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

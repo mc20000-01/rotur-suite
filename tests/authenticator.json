@@ -1,0 +1,6 @@
+{
+  "name": "authenticator",
+  "kind": "wrapper",
+  "main": "apps/authenticator/main.mjs",
+  "webdist": null
+}

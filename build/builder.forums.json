@@ -14,7 +14,9 @@
     "apps/forums/**/*",
     "shared/**/*",
     "build/forums/icon.png",
-    "package.json"
+    "apps/forums/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

@@ -1,0 +1,6 @@
+{
+  "name": "pounce",
+  "kind": "webdist",
+  "main": "apps/pounce/main.mjs",
+  "webdist": "apps/pounce/webdist/index.html"
+}

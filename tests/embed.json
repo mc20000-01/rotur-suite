@@ -1,0 +1,6 @@
+{
+  "name": "embed",
+  "kind": "webdist",
+  "main": "apps/embed/main.mjs",
+  "webdist": "apps/embed/webdist/index.html"
+}

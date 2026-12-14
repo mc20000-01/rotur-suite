@@ -1,0 +1,6 @@
+{
+  "name": "reel",
+  "kind": "webdist",
+  "main": "apps/reel/main.mjs",
+  "webdist": "apps/reel/webdist/index.html"
+}

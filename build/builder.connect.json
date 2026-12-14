@@ -14,7 +14,9 @@
     "apps/connect/**/*",
     "shared/**/*",
     "build/connect/icon.png",
-    "package.json"
+    "apps/connect/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [

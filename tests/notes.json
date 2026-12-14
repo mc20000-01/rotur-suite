@@ -1,0 +1,6 @@
+{
+  "name": "notes",
+  "kind": "native",
+  "main": "apps/notes/main.mjs",
+  "webdist": null
+}

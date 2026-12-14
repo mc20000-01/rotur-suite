@@ -14,7 +14,9 @@
     "apps/originchats/**/*",
     "shared/**/*",
     "build/originchats/icon.png",
-    "package.json"
+    "apps/originchats/webdist/**/*",
+    "package.json",
+    "shared/local-app.mjs"
   ],
   "linux": {
     "target": [
