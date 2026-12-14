@@ -80,3 +80,4 @@ out.md
 # Built web-app sources / bundles
 build/src/
 apps/*/webdist/
+data.md
