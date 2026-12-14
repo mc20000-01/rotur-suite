@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.authenticator",
+  "productName": "Rotur Authenticator",
+  "artifactName": "RoturAuthenticator.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/authenticator/main.mjs",
+    "desktopName": "rotur-authenticator.desktop"
+  },
+  "directories": {
+    "output": "dist/authenticator"
+  },
+  "files": [
+    "apps/authenticator/**/*",
+    "shared/**/*",
+    "build/authenticator/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-authenticator",
+    "icon": "build/authenticator/icon.png",
+    "synopsis": "Two-factor authentication codes",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Authenticator",
+        "Comment": "Two-factor authentication codes",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;authenticator;2fa;totp;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

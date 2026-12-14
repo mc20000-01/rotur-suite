@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.originchats",
+  "productName": "Rotur originChats",
+  "artifactName": "RoturoriginChats.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/originchats/main.mjs",
+    "desktopName": "rotur-originchats.desktop"
+  },
+  "directories": {
+    "output": "dist/originchats"
+  },
+  "files": [
+    "apps/originchats/**/*",
+    "shared/**/*",
+    "build/originchats/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-originchats",
+    "icon": "build/originchats/icon.png",
+    "synopsis": "Self-hosted chat you can customise",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur originChats",
+        "Comment": "Self-hosted chat you can customise",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;chats;chat;messaging;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

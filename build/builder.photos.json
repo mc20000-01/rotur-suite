@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.photos",
+  "productName": "Rotur Photos",
+  "artifactName": "RoturPhotos.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/photos/main.mjs",
+    "desktopName": "rotur-photos.desktop"
+  },
+  "directories": {
+    "output": "dist/photos"
+  },
+  "files": [
+    "apps/photos/**/*",
+    "shared/**/*",
+    "build/photos/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-photos",
+    "icon": "build/photos/icon.png",
+    "synopsis": "Photo storage and sharing",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Photos",
+        "Comment": "Photo storage and sharing",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;photos;images;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

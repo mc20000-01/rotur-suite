@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.forums",
+  "productName": "Rotur Forums",
+  "artifactName": "RoturForums.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/forums/main.mjs",
+    "desktopName": "rotur-forums.desktop"
+  },
+  "directories": {
+    "output": "dist/forums"
+  },
+  "files": [
+    "apps/forums/**/*",
+    "shared/**/*",
+    "build/forums/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-forums",
+    "icon": "build/forums/icon.png",
+    "synopsis": "Community forums with voting",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Forums",
+        "Comment": "Community forums with voting",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;forums;community;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

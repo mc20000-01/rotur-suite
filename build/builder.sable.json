@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.sable",
+  "productName": "Rotur Sable",
+  "artifactName": "RoturSable.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/sable/main.mjs",
+    "desktopName": "rotur-sable.desktop"
+  },
+  "directories": {
+    "output": "dist/sable"
+  },
+  "files": [
+    "apps/sable/**/*",
+    "shared/**/*",
+    "build/sable/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-sable",
+    "icon": "build/sable/icon.png",
+    "synopsis": "AI assistant, free every day",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Sable",
+        "Comment": "AI assistant, free every day",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;sable;ai;assistant;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

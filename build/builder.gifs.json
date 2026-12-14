@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.gifs",
+  "productName": "Rotur Gifs",
+  "artifactName": "RoturGifs.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/gifs/main.mjs",
+    "desktopName": "rotur-gifs.desktop"
+  },
+  "directories": {
+    "output": "dist/gifs"
+  },
+  "files": [
+    "apps/gifs/**/*",
+    "shared/**/*",
+    "build/gifs/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-gifs",
+    "icon": "build/gifs/icon.png",
+    "synopsis": "GIF search for originChats",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Gifs",
+        "Comment": "GIF search for originChats",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;gifs;search;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

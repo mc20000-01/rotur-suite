@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.git",
+  "productName": "Rotur GIT",
+  "artifactName": "RoturGIT.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/git/main.mjs",
+    "desktopName": "rotur-git.desktop"
+  },
+  "directories": {
+    "output": "dist/git"
+  },
+  "files": [
+    "apps/git/**/*",
+    "shared/**/*",
+    "build/git/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-git",
+    "icon": "build/git/icon.png",
+    "synopsis": "Git repository hosting",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur GIT",
+        "Comment": "Git repository hosting",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;git;repos;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

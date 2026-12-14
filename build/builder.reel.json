@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.reel",
+  "productName": "Rotur Reel",
+  "artifactName": "RoturReel.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/reel/main.mjs",
+    "desktopName": "rotur-reel.desktop"
+  },
+  "directories": {
+    "output": "dist/reel"
+  },
+  "files": [
+    "apps/reel/**/*",
+    "shared/**/*",
+    "build/reel/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-reel",
+    "icon": "build/reel/icon.png",
+    "synopsis": "Watch videos together in sync",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Reel",
+        "Comment": "Watch videos together in sync",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;reel;video;watch;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

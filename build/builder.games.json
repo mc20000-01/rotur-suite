@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.games",
+  "productName": "Rotur Games",
+  "artifactName": "RoturGames.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/games/main.mjs",
+    "desktopName": "rotur-games.desktop"
+  },
+  "directories": {
+    "output": "dist/games"
+  },
+  "files": [
+    "apps/games/**/*",
+    "shared/**/*",
+    "build/games/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-games",
+    "icon": "build/games/icon.png",
+    "synopsis": "Board games against friends",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Games",
+        "Comment": "Board games against friends",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;games;board;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

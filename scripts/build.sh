@@ -5,7 +5,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-APPS=(account drive notes mail beam gate web)
+APPS=(account drive notes mail beam gate photos sable authenticator originchats pounce reel forums embed devfund connect git place games gifs)
 CLEAN=0
 SELECTED=()
 
@@ -13,7 +13,7 @@ for arg in "$@"; do
   case "$arg" in
     --clean) CLEAN=1 ;;
     all) SELECTED=("${APPS[@]}") ;;
-    account|drive|notes|mail|beam|gate|web) SELECTED+=("$arg") ;;
+    account|drive|notes|mail|beam|gate|photos|sable|authenticator|originchats|pounce|reel|forums|embed|devfund|connect|git|place|games|gifs) SELECTED+=("$arg") ;;
     -h|--help)
       echo "Usage: bash scripts/build.sh [all|account drive notes mail beam gate] [--clean]"
       exit 0

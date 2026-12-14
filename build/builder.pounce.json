@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.pounce",
+  "productName": "Rotur Pounce",
+  "artifactName": "RoturPounce.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/pounce/main.mjs",
+    "desktopName": "rotur-pounce.desktop"
+  },
+  "directories": {
+    "output": "dist/pounce"
+  },
+  "files": [
+    "apps/pounce/**/*",
+    "shared/**/*",
+    "build/pounce/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-pounce",
+    "icon": "build/pounce/icon.png",
+    "synopsis": "Microblogging on Rotur",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Pounce",
+        "Comment": "Microblogging on Rotur",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;pounce;social;microblog;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.devfund",
+  "productName": "Rotur devFund",
+  "artifactName": "RoturdevFund.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/devfund/main.mjs",
+    "desktopName": "rotur-devfund.desktop"
+  },
+  "directories": {
+    "output": "dist/devfund"
+  },
+  "files": [
+    "apps/devfund/**/*",
+    "shared/**/*",
+    "build/devfund/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-devfund",
+    "icon": "build/devfund/icon.png",
+    "synopsis": "Crowdfund apps and features",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur devFund",
+        "Comment": "Crowdfund apps and features",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;devfund;crowdfund;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

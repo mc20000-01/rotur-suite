@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.connect",
+  "productName": "Rotur Connect",
+  "artifactName": "RoturConnect.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/connect/main.mjs",
+    "desktopName": "rotur-connect.desktop"
+  },
+  "directories": {
+    "output": "dist/connect"
+  },
+  "files": [
+    "apps/connect/**/*",
+    "shared/**/*",
+    "build/connect/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-connect",
+    "icon": "build/connect/icon.png",
+    "synopsis": "Remote access to your computers",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Connect",
+        "Comment": "Remote access to your computers",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;connect;remote;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

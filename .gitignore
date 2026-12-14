@@ -73,3 +73,6 @@ __pycache__/
 # ---------- keep the packaging files that live beside output ----------
 !build/builder.*.json
 !build/*/icon.png
+
+# local handoff notes
+out.md

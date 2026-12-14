@@ -238,9 +238,10 @@ export function registerAuthIpc({ getWindow }) {
     try {
       const token = session?.token;
       if (token) {
-        const probe = await fetch(`${API_BASE}/v3/validators?key=rotur-suite-permission-probe`, {
+        const probe = await fetch(`${API_BASE}/v3/validators`, {
           method: 'POST',
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key: 'rotur-suite-permission-probe' }),
         });
         const body = await probe.json().catch(() => ({}));
         if (probe.ok) granted.push('validators:generate');

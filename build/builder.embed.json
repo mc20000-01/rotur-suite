@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.embed",
+  "productName": "Rotur Embed",
+  "artifactName": "RoturEmbed.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/embed/main.mjs",
+    "desktopName": "rotur-embed.desktop"
+  },
+  "directories": {
+    "output": "dist/embed"
+  },
+  "files": [
+    "apps/embed/**/*",
+    "shared/**/*",
+    "build/embed/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-embed",
+    "icon": "build/embed/icon.png",
+    "synopsis": "Rotur widgets for your website",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Embed",
+        "Comment": "Rotur widgets for your website",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;embed;widgets;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}

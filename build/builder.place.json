@@ -1,0 +1,37 @@
+{
+  "appId": "dev.rotur.place",
+  "productName": "Rotur Place",
+  "artifactName": "RoturPlace.AppImage",
+  "asar": false,
+  "extraMetadata": {
+    "main": "apps/place/main.mjs",
+    "desktopName": "rotur-place.desktop"
+  },
+  "directories": {
+    "output": "dist/place"
+  },
+  "files": [
+    "apps/place/**/*",
+    "shared/**/*",
+    "build/place/icon.png",
+    "package.json"
+  ],
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "executableName": "rotur-place",
+    "icon": "build/place/icon.png",
+    "synopsis": "Shared pixel canvas",
+    "desktop": {
+      "entry": {
+        "Name": "Rotur Place",
+        "Comment": "Shared pixel canvas",
+        "Categories": "Network;Utility;",
+        "Keywords": "rotur;place;pixels;canvas;"
+      }
+    },
+    "syncDesktopName": true
+  }
+}
