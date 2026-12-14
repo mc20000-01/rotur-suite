@@ -74,7 +74,7 @@ Type=Application
 Name=${app.name}
 GenericName=${app.name}
 Comment=${app.comment}
-Exec="${target}" %U
+Exec=sh -c 'exec "$1" \${WAYLAND_DISPLAY:+--ozone-platform=wayland} "\${@:2}"' _ "${target}" %U
 TryExec=${target}
 Icon=${iconTarget}
 Terminal=false
@@ -97,7 +97,7 @@ Type=Application
 Name=Rotur Drive (Background)
 GenericName=Rotur Drive Background
 Comment=Mounts ~/RoturDrive and stays running without a window
-Exec="${driveTarget}" --nogui
+Exec=sh -c 'exec "$1" \${WAYLAND_DISPLAY:+--ozone-platform=wayland} --nogui "\${@:2}"' _ "${driveTarget}" %U
 TryExec=${driveTarget}
 Icon=${path.join(iconDir, 'rotur-drive.png')}
 Terminal=false

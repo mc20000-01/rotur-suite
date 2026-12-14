@@ -6,6 +6,16 @@ import { currentToken, isSafeUrl, registerAuthIpc, restoreSession } from '../../
 import { buildMenu } from '../../shared/menu.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Auto-select Wayland/X11 so the GUI opens on both.
+if (!process.argv.some((a) => a.startsWith('--ozone-platform'))) {
+  if (process.env.WAYLAND_DISPLAY) {
+    app.commandLine.appendSwitch('ozone-platform', 'wayland');
+  } else {
+    app.commandLine.appendSwitch('ozone-platform-hint', 'auto');
+  }
+}
+
 const root = path.join(dirname, '..', '..');
 
 app.setPath('userData', path.join(app.getPath('appData'), 'Rotur Mail'));
