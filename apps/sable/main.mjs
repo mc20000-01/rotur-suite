@@ -12,7 +12,14 @@ runNativeApp({
   hosts: ['sable.rotur.dev', 'api.rotur.dev'],
   setup({ getWindow, handle }) {
     let socket = null;
+    let pingTimer = null;
     const send = (msg) => getWindow()?.webContents.send('app:event', { app: 'sable', msg });
+    const raw = (frame) => {
+      if (!socket || socket.readyState !== 1) return false;
+      socket.send(JSON.stringify(frame));
+      return true;
+    };
+    const stopPing = () => { if (pingTimer) clearInterval(pingTimer); pingTimer = null; };
 
     handle('sable:connect', async () => {
       if (socket && socket.readyState === 1) return { ok: true };
@@ -25,6 +32,8 @@ runNativeApp({
             token: currentToken(),
             tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
           }));
+          stopPing();
+          pingTimer = setInterval(() => raw({ type: 'ping' }), 25000);
           resolve();
         };
         socket.onerror = () => reject(new Error('Could not connect to Sable'));
@@ -33,17 +42,35 @@ runNativeApp({
           try { msg = JSON.parse(String(event.data)); } catch { return; }
           send(msg);
         };
-        socket.onclose = () => { send({ type: 'closed' }); socket = null; };
+        socket.onclose = () => { stopPing(); send({ type: 'closed' }); socket = null; };
       });
       return { ok: true };
     });
 
-    handle('sable:send', ({ text, thread, nonce }) => {
-      if (!socket || socket.readyState !== 1) throw new Error('Not connected');
-      socket.send(JSON.stringify({ type: 'send', thread: thread || null, text, nonce: nonce || `${Date.now()}-${Math.random()}` }));
+    handle('sable:open-thread', ({ thread, before }) => {
+      const frame = { type: 'open', thread: thread || 'main', limit: 60 };
+      if (before) frame.before = before;
+      if (!raw(frame)) throw new Error('Not connected');
       return { ok: true };
     });
 
-    handle('sable:close', () => { try { socket?.close(); } catch { /* ignore */ } return { ok: true }; });
+    handle('sable:send', ({ text, thread, nonce }) => {
+      if (!raw({ type: 'send', thread: thread || 'main', text, nonce: nonce || `${Date.now()}-${Math.random()}` })) {
+        throw new Error('Not connected');
+      }
+      return { ok: true };
+    });
+
+    handle('sable:stop', ({ thread }) => {
+      raw({ type: 'stop', thread: thread || 'main' });
+      return { ok: true };
+    });
+
+    handle('sable:new-thread', ({ request }) => {
+      if (!raw({ type: 'thread.create', request, scope: 'personal' })) throw new Error('Not connected');
+      return { ok: true };
+    });
+
+    handle('sable:close', () => { stopPing(); try { socket?.close(); } catch { /* ignore */ } return { ok: true }; });
   },
 });
