@@ -1,6 +1,1 @@
-{
-  "name": "devfund",
-  "kind": "webdist",
-  "main": "apps/devfund/main.mjs",
-  "webdist": "apps/devfund/webdist/index.html"
-}
+{"name":"devfund","kind":"native","main":"apps/devfund/main.mjs","webdist":null}

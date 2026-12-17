@@ -135,3 +135,5 @@
   background: #1e1a13;
   flex-wrap: wrap;
 }
+
+.icon-lock { width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px; }

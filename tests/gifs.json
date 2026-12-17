@@ -1,6 +1,1 @@
-{
-  "name": "gifs",
-  "kind": "wrapper",
-  "main": "apps/gifs/main.mjs",
-  "webdist": null
-}
+{"name":"gifs","kind":"native","main":"apps/gifs/main.mjs","webdist":null}

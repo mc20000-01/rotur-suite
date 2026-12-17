@@ -1,6 +1,1 @@
-{
-  "name": "sable",
-  "kind": "wrapper",
-  "main": "apps/sable/main.mjs",
-  "webdist": null
-}
+{"name":"sable","kind":"native","main":"apps/sable/main.mjs","webdist":null}

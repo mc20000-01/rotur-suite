@@ -1,6 +1,1 @@
-{
-  "name": "pounce",
-  "kind": "webdist",
-  "main": "apps/pounce/main.mjs",
-  "webdist": "apps/pounce/webdist/index.html"
-}
+{"name":"pounce","kind":"native","main":"apps/pounce/main.mjs","webdist":null}

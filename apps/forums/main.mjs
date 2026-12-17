@@ -1,7 +1,13 @@
-// Rotur Forums — local desktop build (bundled web UI) with remote fallback.
+// Rotur Forums — native community forum client.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runLocalApp } from '../../shared/local-app.mjs';
+import { runNativeApp } from '../../shared/rotur-lib.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-runLocalApp({ name: 'Rotur Forums', dir: dirname, slug: 'forums', targetUrl: 'https://forums.rotur.dev' });
+runNativeApp({
+  name: 'Rotur Forums',
+  dir: dirname,
+  iconSlug: 'forums',
+  hosts: ['forums.rotur.dev', 'api.rotur.dev'],
+  authKey: 'rotur-forums',
+});

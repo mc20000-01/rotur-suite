@@ -1,6 +1,1 @@
-{
-  "name": "forums",
-  "kind": "webdist",
-  "main": "apps/forums/main.mjs",
-  "webdist": "apps/forums/webdist/index.html"
-}
+{"name":"forums","kind":"native","main":"apps/forums/main.mjs","webdist":null}

@@ -107,7 +107,23 @@ function renderList() {
     title.className = 'note-item-title';
     if (note.encrypted && note.locked) {
       title.classList.add('locked');
-      title.textContent = '🔒 Locked note';
+      const lock = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      lock.setAttribute('viewBox', '0 0 24 24');
+      lock.setAttribute('fill', 'none');
+      lock.setAttribute('stroke', 'currentColor');
+      lock.setAttribute('stroke-width', '2');
+      lock.setAttribute('stroke-linecap', 'round');
+      lock.setAttribute('stroke-linejoin', 'round');
+      lock.setAttribute('aria-hidden', 'true');
+      lock.classList.add('icon-lock');
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('width', '18'); rect.setAttribute('height', '11');
+      rect.setAttribute('x', '3'); rect.setAttribute('y', '11');
+      rect.setAttribute('rx', '2'); rect.setAttribute('ry', '2');
+      const shackle = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      shackle.setAttribute('d', 'M7 11V7a5 5 0 0 1 10 0v4');
+      lock.append(rect, shackle);
+      title.append(lock, document.createTextNode('Locked note'));
     } else {
       title.textContent = note.title || 'Untitled note';
     }

@@ -1,7 +1,12 @@
-// Rotur Pounce — local desktop build (bundled web UI) with remote fallback.
+// Rotur Pounce — native microblog client.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runLocalApp } from '../../shared/local-app.mjs';
+import { runNativeApp } from '../../shared/rotur-lib.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-runLocalApp({ name: 'Rotur Pounce', dir: dirname, slug: 'pounce', targetUrl: 'https://pounce.rotur.dev' });
+runNativeApp({
+  name: 'Rotur Pounce',
+  dir: dirname,
+  iconSlug: 'pounce',
+  hosts: ['api.rotur.dev'],
+});

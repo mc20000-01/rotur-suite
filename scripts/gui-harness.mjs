@@ -59,6 +59,11 @@ function registerStubs() {
     'notes:read': async () => ({ content: '' }),
     'notes:write': async () => ({ ok: true }),
     'notes:delete': async () => ({ ok: true }),
+    'svc:request': async () => ({ ok: false, status: 501, body: { error: 'test mode' } }),
+    'svc:session': async () => ({ ok: false }),
+    'svc:has-session': async () => false,
+    'svc:binary': async () => '',
+    'app:invoke': async () => ({}),
   };
   for (const [name, fn] of Object.entries(stubs)) {
     try { ipcMain.handle(name, fn); } catch {}

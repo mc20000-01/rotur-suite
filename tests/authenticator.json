@@ -1,6 +1,1 @@
-{
-  "name": "authenticator",
-  "kind": "wrapper",
-  "main": "apps/authenticator/main.mjs",
-  "webdist": null
-}
+{"name":"authenticator","kind":"native","main":"apps/authenticator/main.mjs","webdist":null}

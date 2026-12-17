@@ -1,7 +1,12 @@
-// Rotur Gifs — local desktop build (bundled web UI) with remote fallback.
+// Rotur Gifs — native GIF search for originChats.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runLocalApp } from '../../shared/local-app.mjs';
+import { runNativeApp } from '../../shared/rotur-lib.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-runLocalApp({ name: 'Rotur Gifs', dir: dirname, slug: 'gifs', targetUrl: 'https://gifs.mistium.com' });
+runNativeApp({
+  name: 'Rotur Gifs',
+  dir: dirname,
+  iconSlug: 'gifs',
+  hosts: ['gifs.originchats.com', 'api.rotur.dev'],
+});
