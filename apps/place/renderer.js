@@ -1,4 +1,4 @@
-const { $, el, relativeTime } = window.Suite;
+const { $, el, relativeTime, autoRefresh } = window.Suite;
 const ORIGIN = 'https://place.rotur.dev';
 
 window.NativeShell.boot({
@@ -6,7 +6,7 @@ window.NativeShell.boot({
   subtitle: 'Shared pixel canvas',
   lead: 'View the shared pixel canvas from place.rotur.dev.',
   accent: '#57cdac',
-  onSignedIn: async () => { build(); load(); },
+  onSignedIn: async () => { build(); load(); autoRefresh(() => load(), 90000); },
 });
 
 function build() {

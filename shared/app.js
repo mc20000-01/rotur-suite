@@ -294,7 +294,21 @@ window.Suite = (function () {
     return String(text ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  return { $, el, api, openExternal, relativeTime, formatDate, bytes, toast, empty, busy, escape };
+  // Reload data when the window gains focus or after an interval, never only on click.
+  function autoRefresh(fn, intervalMs = 60000) {
+    let busy = false;
+    const run = async () => {
+      if (busy || document.hidden) return;
+      busy = true;
+      try { await fn(); } catch { /* keep the old view */ } finally { busy = false; }
+    };
+    window.addEventListener('focus', run);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
+    const timer = setInterval(run, intervalMs);
+    return () => { clearInterval(timer); window.removeEventListener('focus', run); };
+  }
+
+  return { $, el, api, openExternal, relativeTime, formatDate, bytes, toast, empty, busy, escape, autoRefresh };
 })();
 
 /* ---------- permissions banner (shared by every app) ---------- */
@@ -310,6 +324,7 @@ window.SuitePermissions = (function () {
     'mail:read': 'read your mail',
     'mail:send': 'send mail',
     'validators:generate': 'prove your sign-in to Rotur services',
+    'posts:view': 'see your feed and posts',
   };
 
   function ensureHost() {

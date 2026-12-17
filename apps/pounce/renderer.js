@@ -1,13 +1,14 @@
-const { $, el, relativeTime, toast } = window.Suite;
+const { $, el, relativeTime, toast, autoRefresh } = window.Suite;
 const API = 'https://api.rotur.dev';
-let tab = 'following';
+let tab = 'for-you';
+let query = '';
 
 window.NativeShell.boot({
   title: 'Rotur Pounce',
   subtitle: 'Microblogging on Rotur',
   lead: 'Read your feed and post on Rotur.',
   accent: '#e0a54a',
-  onSignedIn: async () => { build(); load(); },
+  onSignedIn: async () => { build(); await load(); autoRefresh(() => load({ quiet: true })); },
 });
 
 function build() {
@@ -21,7 +22,14 @@ function build() {
       </div>
       <p class="error-text" id="post-error" hidden></p>
     </div>
+    <div class="card pad">
+      <div class="toolbar">
+        <input id="search" class="input" placeholder="Search posts…" autocomplete="off" />
+        <button id="search-go" class="btn accent">Search</button>
+      </div>
+    </div>
     <div class="tabs" id="tabs" style="margin-bottom:10px">
+      <button class="btn ghost small" data-tab="for-you">For you</button>
       <button class="btn ghost small" data-tab="following">Following</button>
       <button class="btn ghost small" data-tab="latest">Latest</button>
       <button class="btn ghost small" data-tab="top">Top</button>
@@ -29,10 +37,17 @@ function build() {
     <div class="cards" id="feed"></div>
     <p class="muted small" id="status"></p>`;
   $('post').addEventListener('click', createPost);
-  $('refresh').addEventListener('click', load);
+  $('refresh').addEventListener('click', () => load());
+  $('search-go').addEventListener('click', runSearch);
+  $('search').addEventListener('keydown', (event) => { if (event.key === 'Enter') runSearch(); });
   for (const button of $('tabs').children) {
-    button.addEventListener('click', () => { tab = button.dataset.tab; load(); });
+    button.addEventListener('click', () => { tab = button.dataset.tab; query = ''; $('search').value = ''; load(); });
   }
+}
+
+function runSearch() {
+  query = $('search').value.trim();
+  load();
 }
 
 async function api(path, options = {}) {
@@ -47,20 +62,27 @@ function postList(body) {
   return [];
 }
 
-async function load() {
+async function load({ quiet = false } = {}) {
   const feed = $('feed');
   const status = $('status');
-  status.textContent = 'Loading…';
-  feed.innerHTML = '';
-  for (const button of $('tabs').children) button.classList.toggle('active', button.dataset.tab === tab);
+  if (!quiet) status.textContent = 'Loading…';
   try {
-    const paths = {
-      following: '/v2/feed/following?limit=20',
-      latest: '/v2/posts?limit=20',
-      top: '/v2/posts/top?time_period=24h',
-    };
-    const posts = postList(await api(paths[tab]));
-    status.textContent = `${posts.length} posts`;
+    let path;
+    if (query) {
+      path = `/v2/posts/search?q=${encodeURIComponent(query)}&limit=20`;
+    } else {
+      const paths = {
+        'for-you': '/v2/feed/for-you?limit=20',
+        following: '/v2/feed/following?limit=20',
+        latest: '/v2/posts?limit=20',
+        top: '/v2/posts/top?time_period=24h',
+      };
+      path = paths[tab];
+    }
+    const posts = postList(await api(path));
+    if (!quiet) feed.innerHTML = '';
+    for (const button of $('tabs').children) button.classList.toggle('active', !query && button.dataset.tab === tab);
+    const cards = [];
     for (const post of posts) {
       const author = post.author?.username || post.user || post.username || 'unknown';
       const display = post.author?.display_name || author;
@@ -83,9 +105,12 @@ async function load() {
           ]) : null,
         ]),
       ]);
-      feed.append(card);
+      cards.push(card);
     }
-    if (!posts.length) feed.append(el('div', { class: 'card pad' }, [el('p', { class: 'muted', text: 'No posts here yet.' })]));
+    feed.innerHTML = '';
+    for (const card of cards) feed.append(card);
+    if (!cards.length) feed.append(el('div', { class: 'card pad' }, [el('p', { class: 'muted', text: query ? 'No posts match that search.' : 'No posts here yet.' })]));
+    status.textContent = query ? `${cards.length} results for “${query}”` : `${cards.length} posts`;
   } catch (error) {
     status.textContent = String(error?.message || error);
   }
@@ -114,7 +139,7 @@ async function like(hash) {
   try {
     await api(`/v2/posts/${encodeURIComponent(hash)}/like`, { method: 'PUT', body: {} });
     toast('Liked.', 'ok');
-    await load();
+    await load({ quiet: true });
   } catch (error) {
     toast(String(error?.message || error), 'error');
   }

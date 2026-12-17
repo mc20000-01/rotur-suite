@@ -1,4 +1,4 @@
-const { $, el, relativeTime, toast } = window.Suite;
+const { $, el, relativeTime, toast, autoRefresh } = window.Suite;
 const ORIGIN = 'https://git.rotur.dev';
 
 window.NativeShell.boot({
@@ -6,7 +6,7 @@ window.NativeShell.boot({
   subtitle: 'Git repository hosting',
   lead: 'Browse and search repositories hosted on git.rotur.dev.',
   accent: '#e0a54a',
-  onSignedIn: async () => { build(); search(); },
+  onSignedIn: async () => { build(); search(); autoRefresh(() => search(), 90000); },
 });
 
 function build() {

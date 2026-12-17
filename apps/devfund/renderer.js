@@ -1,4 +1,4 @@
-const { $, el } = window.Suite;
+const { $, el, autoRefresh } = window.Suite;
 const ORIGIN = 'https://devfund.rotur.dev';
 
 window.NativeShell.boot({
@@ -6,7 +6,7 @@ window.NativeShell.boot({
   subtitle: 'Crowdfund apps and features',
   lead: 'See funded petitions and track progress on devFund.',
   accent: '#e0a54a',
-  onSignedIn: async () => { build(); await connect(); },
+  onSignedIn: async () => { build(); await connect(); autoRefresh(() => load(), 90000); },
 });
 
 function build() {

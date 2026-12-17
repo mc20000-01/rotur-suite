@@ -1,4 +1,4 @@
-const { $, el, bytes, toast } = window.Suite;
+const { $, el, bytes, toast, autoRefresh } = window.Suite;
 const ORIGIN = 'https://photos.rotur.dev';
 
 window.NativeShell.boot({
@@ -6,7 +6,7 @@ window.NativeShell.boot({
   subtitle: 'Photos kept with your Rotur account',
   lead: 'View photos and albums saved to your Rotur account.',
   accent: '#57cdac',
-  onSignedIn: async () => { build(); await load(); },
+  onSignedIn: async () => { build(); await load(); autoRefresh(() => load(), 90000); },
 });
 
 function pickList(body, keys) {

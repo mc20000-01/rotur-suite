@@ -1,4 +1,4 @@
-const { $, el, relativeTime, toast } = window.Suite;
+const { $, el, relativeTime, toast, autoRefresh } = window.Suite;
 const ORIGIN = 'https://forums.rotur.dev';
 
 window.NativeShell.boot({
@@ -6,7 +6,7 @@ window.NativeShell.boot({
   subtitle: 'Community forums with voting',
   lead: 'Browse communities, read posts and join the discussion.',
   accent: '#7aa2f7',
-  onSignedIn: async () => { build(); await connect(); },
+  onSignedIn: async () => { build(); await connect(); autoRefresh(() => loadFeed(), 90000); },
 });
 
 function build() {

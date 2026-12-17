@@ -20,6 +20,7 @@ export const REQUESTED_PERMISSIONS = [
   'mail:read',
   'mail:send',
   'notifications:view',
+  'posts:view',
   'friends:view',
   'validators:generate',
 ];
@@ -32,6 +33,7 @@ export const PERMISSION_PROBES = {
   'files:view': [{ path: '/v3/files/index' }],
   'notifications:view': [{ path: '/v3/notifications' }],
   'friends:view': [{ path: '/v3/friends' }],
+  'posts:view': [{ path: '/v2/feed/following?limit=1' }],
 };
 
 let session = null;

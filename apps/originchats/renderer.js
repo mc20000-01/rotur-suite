@@ -1,4 +1,4 @@
-const { $, el } = window.Suite;
+const { $, el, autoRefresh } = window.Suite;
 const DEFAULT_SERVER = 'https://chats.mistium.com';
 
 window.NativeShell.boot({
@@ -6,7 +6,7 @@ window.NativeShell.boot({
   subtitle: 'Self-hosted chat you can customise',
   lead: 'Look up an originChats server and see its details.',
   accent: '#57cdac',
-  onSignedIn: async () => { build(); load(DEFAULT_SERVER); },
+  onSignedIn: async () => { build(); load(DEFAULT_SERVER); autoRefresh(() => load($('server')?.value.trim() || DEFAULT_SERVER), 90000); },
 });
 
 function build() {

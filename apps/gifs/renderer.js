@@ -1,4 +1,4 @@
-const { $, el } = window.Suite;
+const { $, el, autoRefresh } = window.Suite;
 const BASE = 'https://gifs.originchats.com';
 
 window.NativeShell.boot({
@@ -6,7 +6,7 @@ window.NativeShell.boot({
   subtitle: 'GIF search for originChats',
   lead: 'Search and copy GIFs with your shared Rotur account.',
   accent: '#e07a7a',
-  onSignedIn: async () => { build(); search(); },
+  onSignedIn: async () => { build(); search(); autoRefresh(() => search(), 90000); },
 });
 
 function build() {
