@@ -51,7 +51,8 @@
     "start:games": "electron apps/games/main.mjs",
     "dist:gifs": "electron-builder --linux AppImage --config build/builder.gifs.json",
     "start:gifs": "electron apps/gifs/main.mjs",
-    "test:gui": "node scripts/test-gui.mjs"
+    "test:gui": "node scripts/test-gui.mjs",
+    "test:api": "node scripts/test-apis.mjs"
   },
   "devDependencies": {
     "electron": "^45.7.0",

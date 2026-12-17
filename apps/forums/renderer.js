@@ -64,15 +64,18 @@ async function loadFeed() {
     const posts = data.posts || [];
     $('status').textContent = `${posts.length} posts`;
     for (const post of posts) {
+      const author = post.author?.username || post.username || 'unknown';
+      const community = post.community?.title || post.community?.name || post.community || '';
       const card = el('div', { class: 'card item' }, [
         el('div', { class: 'row-between' }, [
           el('h3', { class: 'wrap', text: post.title || post.id }),
-          el('span', { class: 'meta', text: relativeTime(post.created_at || post.created || post.ts || 0) }),
+          el('span', { class: 'meta', text: relativeTime(post.created_at || 0) }),
         ]),
-        el('div', { class: 'meta', text: `${post.community ? 'r/' + post.community : ''}${post.username || post.author ? ' · @' + (post.username || post.author) : ''}` }),
+        el('div', { class: 'meta', text: `${community ? 'r/' + community : ''} · @${author}` }),
         post.body ? el('p', { class: 'wrap', text: String(post.body).slice(0, 240) }) : null,
         el('div', { class: 'row gap' }, [
           el('span', { class: 'pill', text: `${post.score ?? 0} points` }),
+          el('span', { class: 'pill', text: `${post.comments ?? 0} comments` }),
           el('button', { class: 'btn ghost small', text: 'Vote', onclick: () => vote(post.id) }),
           el('button', { class: 'btn ghost small', text: 'Comments', onclick: () => showComments(post) }),
         ]),
@@ -118,7 +121,7 @@ async function showComments(post) {
         el('strong', { text: `Comments on ${post.title || post.id}` }),
         el('button', { class: 'btn ghost small', text: 'Close', onclick: () => box.remove() }),
       ]),
-      ...comments.slice(0, 50).map((c) => el('p', { class: 'wrap small', text: `@${c.username || c.author || 'user'}: ${c.body || c.text || ''}` })),
+      ...comments.slice(0, 50).map((c) => el('p', { class: 'wrap small', text: `${'  '.repeat(c.depth || 0)}@${c.author?.username || c.username || 'user'}: ${c.body || c.text || ''}` })),
       comments.length ? null : el('p', { class: 'muted', text: 'No comments yet.' }),
     ]);
     $('feed').prepend(box);

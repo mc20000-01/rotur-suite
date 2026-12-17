@@ -23,7 +23,7 @@ function build() {
     </div>
     <div class="tabs" id="tabs" style="margin-bottom:10px">
       <button class="btn ghost small" data-tab="following">Following</button>
-      <button class="btn ghost small" data-tab="for-you">For you</button>
+      <button class="btn ghost small" data-tab="latest">Latest</button>
       <button class="btn ghost small" data-tab="top">Top</button>
     </div>
     <div class="cards" id="feed"></div>
@@ -56,27 +56,30 @@ async function load() {
   try {
     const paths = {
       following: '/v2/feed/following?limit=20',
-      'for-you': '/v2/feed/for-you?limit=20',
+      latest: '/v2/posts?limit=20',
       top: '/v2/posts/top?time_period=24h',
     };
     const posts = postList(await api(paths[tab]));
     status.textContent = `${posts.length} posts`;
     for (const post of posts) {
-      const author = post.username || post.user || post.author || post.author_username || 'unknown';
-      const text = post.content || post.text || post.body || post.caption || '';
-      const when = post.created_at || post.timestamp || post.ts || post.created || 0;
-      const score = post.likes ?? post.likes_count ?? post.score ?? 0;
+      const author = post.author?.username || post.user || post.username || 'unknown';
+      const display = post.author?.display_name || author;
+      const text = post.content || post.text || post.body || '';
+      const when = post.timestamp || post.created_at || post.ts || 0;
+      const score = post.like_count ?? post.likes ?? 0;
+      const views = post.view_count ?? post.views ?? 0;
+      const id = post.id || post.hash;
       const card = el('div', { class: 'card item' }, [
         el('div', { class: 'row-between' }, [
-          el('h3', { text: `@${author}` }),
+          el('h3', { text: `${display} (@${author})` }),
           el('span', { class: 'meta', text: relativeTime(when) }),
         ]),
         el('p', { class: 'wrap', text }),
         el('div', { class: 'row-between' }, [
-          el('span', { class: 'meta', text: `${score} likes` }),
-          post.hash ? el('div', { class: 'row gap' }, [
-            el('button', { class: 'btn ghost small', text: 'Like', onclick: () => like(post.hash) }),
-            el('button', { class: 'btn ghost small', text: 'Open', onclick: () => window.roturSuite.openExternal(`https://pounce.rotur.dev/post/${post.hash}`) }),
+          el('span', { class: 'meta', text: `${score} likes · ${post.reply_count ?? 0} replies · ${views} views` }),
+          id ? el('div', { class: 'row gap' }, [
+            el('button', { class: 'btn ghost small', text: 'Like', onclick: () => like(id) }),
+            el('button', { class: 'btn ghost small', text: 'Open', onclick: () => window.roturSuite.openExternal(`https://pounce.rotur.dev/post/${id}`) }),
           ]) : null,
         ]),
       ]);

@@ -44,7 +44,7 @@ async function load() {
       api('/api/stats').catch(() => null),
       api('/api/petitions?filter=all&sort=funded'),
     ]);
-    $('me-pill').textContent = me ? `@${me.username} · ${me.balance ?? 0} credits` : '';
+    $('me-pill').textContent = me?.username ? `@${me.username} · ${me.balance ?? 0} credits` : '';
     const statsHost = $('stats');
     statsHost.innerHTML = '';
     if (stats) {
@@ -59,15 +59,15 @@ async function load() {
     const host = $('petitions');
     host.innerHTML = '';
     for (const petition of petitions) {
-      const raised = petition.raised ?? petition.escrow ?? petition.current_amount ?? petition.current ?? 0;
-      const goal = petition.goal ?? petition.target ?? petition.goal_amount ?? 0;
-      const pct = goal ? Math.min(100, Math.round((Number(raised) / Number(goal)) * 100)) : 0;
+      const raised = petition.total_credits ?? petition.raised ?? petition.escrow ?? 0;
+      const goal = petition.goal_credits ?? petition.goal ?? petition.target ?? 0;
+      const pct = petition.progress_pct ?? (goal ? Math.min(100, Math.round((Number(raised) / Number(goal)) * 100)) : 0);
       host.append(el('div', { class: 'card item' }, [
         el('div', { class: 'row-between' }, [
           el('h3', { class: 'wrap', text: petition.title || petition.name || `Petition ${petition.id}` }),
           el('span', { class: 'pill', text: petition.status || '' }),
         ]),
-        el('p', { class: 'meta', text: `${raised} / ${goal} credits · ${pct}% funded` }),
+        el('p', { class: 'meta', text: `${raised} / ${goal || 'no goal'} credits · ${pct ?? 0}% funded · ${petition.backers ?? 0} backers` }),
         el('div', { class: 'row gap' }, [
           el('button', { class: 'btn ghost small', text: 'Details', onclick: () => showDetail(petition.id) }),
         ]),
@@ -94,8 +94,8 @@ async function showDetail(id) {
         el('button', { class: 'btn ghost small', text: 'Close', onclick: () => { box.hidden = true; } }),
       ]),
       el('p', { class: 'wrap', text: petition.description || petition.body || petition.summary || '' }),
-      el('p', { class: 'meta', text: `Status: ${petition.status || 'unknown'} · Raised: ${petition.raised ?? petition.escrow ?? 0} / ${petition.goal ?? 0}` }),
-      el('p', { class: 'meta', text: `Backers: ${petition.backer_count ?? petition.backers?.length ?? 0} · Comments: ${petition.comments?.length ?? 0}` }),
+      el('p', { class: 'meta', text: `Status: ${petition.status || 'unknown'} · Raised: ${petition.total_credits ?? petition.raised ?? 0} / ${petition.goal_credits ?? petition.goal ?? 'no goal'} credits` }),
+      el('p', { class: 'meta', text: `By @${petition.creator_username || 'unknown'} · Backers: ${petition.backers ?? petition.backer_count ?? 0}${petition.developer_username ? ` · Developer: @${petition.developer_username}` : ''}` }),
     );
   } catch (error) {
     box.innerHTML = '';
