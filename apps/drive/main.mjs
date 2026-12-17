@@ -25,16 +25,12 @@ import {
   usage,
 } from './drive-files.mjs';
 
+import { applyElectronFixes, revealWhenReady } from '../../shared/bootstrap.mjs';
+
+applyElectronFixes();
+
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Auto-select Wayland/X11 so the GUI opens on both.
-if (!process.argv.some((a) => a.startsWith('--ozone-platform'))) {
-  if (process.env.WAYLAND_DISPLAY) {
-    app.commandLine.appendSwitch('ozone-platform', 'wayland');
-  } else {
-    app.commandLine.appendSwitch('ozone-platform-hint', 'auto');
-  }
-}
 
 const root = path.join(dirname, '..', '..');
 
@@ -63,7 +59,7 @@ function createWindow() {
     },
   });
 
-  window.once('ready-to-show', () => window.show());
+  revealWhenReady(window);
   window.loadFile(path.join(dirname, 'index.html'));
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (isSafeUrl(url)) shell.openExternal(url);

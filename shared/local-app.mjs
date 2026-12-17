@@ -1,15 +1,10 @@
 // Shared Electron shell for Rotur apps that ship a built web frontend (webdist/).
 import { app, BrowserWindow, Menu, shell } from 'electron';
+import { applyElectronFixes, revealWhenReady } from './bootstrap.mjs';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 
-function pickPlatform() {
-  if (!process.argv.some((a) => a.startsWith('--ozone-platform'))) {
-    if (process.env.WAYLAND_DISPLAY) app.commandLine.appendSwitch('ozone-platform', 'wayland');
-    else app.commandLine.appendSwitch('ozone-platform-hint', 'auto');
-  }
-}
 
 function isSafe(url) {
   try { return new URL(url).protocol === 'https:'; } catch { return false; }
@@ -55,7 +50,7 @@ function startStaticServer(rootDir) {
 }
 
 export function runLocalApp({ name, dir, slug, targetUrl, width=1120, height=780, minWidth=720, minHeight=520 }) {
-  pickPlatform();
+  applyElectronFixes();
   const root = path.join(dir, '..', '..');
   app.setPath('userData', path.join(app.getPath('appData'), name.replace(/[^A-Za-z0-9]+/g, ' ').trim()));
   let window = null;
@@ -69,7 +64,7 @@ export function runLocalApp({ name, dir, slug, targetUrl, width=1120, height=780
       show: false,
       webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
     });
-    window.once('ready-to-show', () => window.show());
+    revealWhenReady(window);
     window.webContents.on('did-fail-load', (_e, code, desc, url) => {
       console.error('[load-failed]', code, desc, url);
     });
