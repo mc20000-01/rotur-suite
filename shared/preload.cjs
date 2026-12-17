@@ -14,7 +14,7 @@ contextBridge.exposeInMainWorld('roturSuite', {
   permissions: () => ipcRenderer.invoke('permissions:check'),
   service: (request) => ipcRenderer.invoke('service:call', request),
   svc: (request) => ipcRenderer.invoke('svc:request', request),
-  svcSession: (host, key) => ipcRenderer.invoke('svc:session', { host, key }),
+  svcSession: (host, key, path) => ipcRenderer.invoke('svc:session', { host, key, path }),
   svcHasSession: (host) => ipcRenderer.invoke('svc:has-session', host),
   svcBinary: (request) => ipcRenderer.invoke('svc:binary', request),
   invoke: (channel, payload) => ipcRenderer.invoke('app:invoke', channel, payload),

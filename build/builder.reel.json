@@ -14,9 +14,7 @@
     "apps/reel/**/*",
     "shared/**/*",
     "build/reel/icon.png",
-    "apps/reel/webdist/**/*",
-    "package.json",
-    "shared/local-app.mjs"
+    "package.json"
   ],
   "linux": {
     "target": [

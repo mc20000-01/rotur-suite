@@ -1,6 +1,6 @@
 {
   "name": "games",
-  "kind": "webdist",
+  "kind": "native",
   "main": "apps/games/main.mjs",
-  "webdist": "apps/games/webdist/index.html"
+  "webdist": null
 }

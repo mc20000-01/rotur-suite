@@ -1,7 +1,13 @@
-// Rotur Embed — local desktop build (bundled web UI) with remote fallback.
+// Rotur Embed — native widget inspector for comments, polls and reactions.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runLocalApp } from '../../shared/local-app.mjs';
+import { runNativeApp } from '../../shared/rotur-lib.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-runLocalApp({ name: 'Rotur Embed', dir: dirname, slug: 'embed', targetUrl: 'https://embed.rotur.dev' });
+runNativeApp({
+  name: 'Rotur Embed',
+  dir: dirname,
+  iconSlug: 'embed',
+  hosts: ['embed.rotur.dev', 'api.rotur.dev'],
+  authKey: 'rotur-embed',
+});

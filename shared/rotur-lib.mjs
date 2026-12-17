@@ -378,9 +378,9 @@ export function runNativeApp({
     assertHost(request?.url);
     return serviceRequest(request);
   });
-  ipcMain.handle('svc:session', async (_event, { host, key } = {}) => {
+  ipcMain.handle('svc:session', async (_event, { host, key, path: authPath } = {}) => {
     if (!hostSet.has(host)) throw new Error('That service is not allowed');
-    return exchangeSession(host, { key: key || authKey });
+    return exchangeSession(host, { key: key || authKey, path: authPath });
   });
   ipcMain.handle('svc:has-session', (_event, host) => hostSet.has(host) && hasServiceSession(host));
   ipcMain.handle('svc:binary', (_event, request) => {

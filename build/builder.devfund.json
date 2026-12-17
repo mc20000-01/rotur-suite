@@ -14,9 +14,7 @@
     "apps/devfund/**/*",
     "shared/**/*",
     "build/devfund/icon.png",
-    "apps/devfund/webdist/**/*",
-    "package.json",
-    "shared/local-app.mjs"
+    "package.json"
   ],
   "linux": {
     "target": [

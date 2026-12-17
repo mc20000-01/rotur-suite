@@ -14,9 +14,7 @@
     "apps/gifs/**/*",
     "shared/**/*",
     "build/gifs/icon.png",
-    "apps/gifs/webdist/**/*",
-    "package.json",
-    "shared/local-app.mjs"
+    "package.json"
   ],
   "linux": {
     "target": [

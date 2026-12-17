@@ -1,6 +1,6 @@
 {
   "name": "git",
-  "kind": "wrapper",
+  "kind": "native",
   "main": "apps/git/main.mjs",
   "webdist": null
 }

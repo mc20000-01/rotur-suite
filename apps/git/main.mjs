@@ -1,7 +1,12 @@
-// Rotur GIT — local desktop build (bundled web UI) with remote fallback.
+// Rotur GIT — native repository browser for git.rotur.dev.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runLocalApp } from '../../shared/local-app.mjs';
+import { runNativeApp } from '../../shared/rotur-lib.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-runLocalApp({ name: 'Rotur GIT', dir: dirname, slug: 'git', targetUrl: 'https://git.rotur.dev' });
+runNativeApp({
+  name: 'Rotur GIT',
+  dir: dirname,
+  iconSlug: 'git',
+  hosts: ['git.rotur.dev', 'api.rotur.dev'],
+});

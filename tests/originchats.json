@@ -1,6 +1,6 @@
 {
   "name": "originchats",
-  "kind": "webdist",
+  "kind": "native",
   "main": "apps/originchats/main.mjs",
-  "webdist": "apps/originchats/webdist/index.html"
+  "webdist": null
 }

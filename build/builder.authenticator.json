@@ -14,9 +14,7 @@
     "apps/authenticator/**/*",
     "shared/**/*",
     "build/authenticator/icon.png",
-    "apps/authenticator/webdist/**/*",
-    "package.json",
-    "shared/local-app.mjs"
+    "package.json"
   ],
   "linux": {
     "target": [
