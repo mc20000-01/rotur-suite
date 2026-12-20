@@ -44,6 +44,66 @@ function sessionFile() {
   return process.env.ROTUR_SUITE_SESSION || path.join(os.homedir(), '.config', 'rotur-suite', 'session.json');
 }
 
+// Shared personal spelling dictionary and custom corrections for all suite apps.
+function checkerStoreFile() {
+  return path.join(path.dirname(sessionFile()), 'text-checker.json');
+}
+
+function normalizeCheckerStore(raw) {
+  const words = [];
+  const seenWords = new Set();
+  if (raw && Array.isArray(raw.words)) {
+    for (const item of raw.words) {
+      const value = String(item == null ? '' : item).trim();
+      if (!value || value.length > 64) continue;
+      const key = value.toLowerCase();
+      if (seenWords.has(key)) continue;
+      seenWords.add(key);
+      words.push(value);
+      if (words.length >= 2000) break;
+    }
+  }
+  const corrections = [];
+  const seenCorrections = new Set();
+  if (raw && Array.isArray(raw.corrections)) {
+    for (const item of raw.corrections) {
+      if (!item) continue;
+      const from = String(item.from == null ? '' : item.from).trim();
+      const to = String(item.to == null ? '' : item.to).trim();
+      if (!from || !to || from.length > 64 || to.length > 64) continue;
+      const key = from.toLowerCase();
+      if (seenCorrections.has(key)) continue;
+      seenCorrections.add(key);
+      corrections.push({ from, to });
+      if (corrections.length >= 2000) break;
+    }
+  }
+  const rawSettings = raw && typeof raw.settings === 'object' && raw.settings ? raw.settings : {};
+  const settings = {
+    autoCapitalize: rawSettings.autoCapitalize === true,
+    autoCapitalizeI: rawSettings.autoCapitalizeI === true,
+    autoClosePairs: rawSettings.autoClosePairs === true,
+  };
+  return { words, corrections, settings };
+}
+
+function readCheckerStore() {
+  try {
+    return normalizeCheckerStore(JSON.parse(fs.readFileSync(checkerStoreFile(), 'utf8')));
+  } catch {
+    return normalizeCheckerStore(null);
+  }
+}
+
+function writeCheckerStore(data) {
+  const clean = normalizeCheckerStore(data);
+  const file = checkerStoreFile();
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(clean, null, 2), { mode: 0o600 });
+  try { fs.chmodSync(file, 0o600); } catch { /* best effort */ }
+  return clean;
+}
+
 export function restoreSession() {
   try {
     const raw = JSON.parse(fs.readFileSync(sessionFile(), 'utf8'));
@@ -345,6 +405,9 @@ export function registerAuthIpc({ getWindow }) {
 
   ipcMain.handle('auth:token', () => session?.token || null);
   ipcMain.handle('permissions:check', () => checkPermissions());
+
+  ipcMain.handle('checker:load', () => readCheckerStore());
+  ipcMain.handle('checker:save', (_event, data) => writeCheckerStore(data));
 
   ipcMain.handle('service:call', async (_event, request) => {
     const url = request?.url;

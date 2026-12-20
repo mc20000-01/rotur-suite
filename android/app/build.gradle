@@ -1,0 +1,124 @@
+plugins {
+    id 'com.android.application'
+}
+
+def suiteRoot = rootProject.projectDir.parentFile
+def appNames = [
+    account: 'Rotur Account',
+    drive: 'Rotur Drive',
+    notes: 'Rotur Notes',
+    mail: 'Rotur Mail',
+    beam: 'Rotur Beam',
+    gate: 'Rotur Gate',
+    photos: 'Rotur Photos',
+    sable: 'Rotur Sable',
+    authenticator: 'Rotur Authenticator',
+    originchats: 'Rotur originChats',
+    pounce: 'Rotur Pounce',
+    reel: 'Rotur Reel',
+    forums: 'Rotur Forums',
+    embed: 'Rotur Embed',
+    devfund: 'Rotur devFund',
+    connect: 'Rotur Connect',
+    git: 'Rotur GIT',
+    place: 'Rotur Place',
+    games: 'Rotur Games',
+    gifs: 'Rotur Gifs',
+]
+def appSlugs = appNames.keySet().toList()
+def generatedRoot = layout.buildDirectory.dir('generated/suite')
+
+android {
+    namespace 'dev.rotur.suite'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.3.0'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    flavorDimensions 'app'
+    productFlavors {
+        appSlugs.each { slug ->
+            create(slug) {
+                dimension 'app'
+                applicationId "dev.rotur.${slug}"
+                resValue 'string', 'app_name', appNames[slug]
+                buildConfigField 'String', 'APP_SLUG', "\"${slug}\""
+            }
+        }
+    }
+
+    sourceSets {
+        appSlugs.each { slug ->
+            getByName(slug) {
+                assets.srcDirs = [new File(generatedRoot.get().asFile, "assets/${slug}")]
+                res.srcDirs = [new File(generatedRoot.get().asFile, "res/${slug}")]
+            }
+        }
+    }
+}
+
+// One shared staging task copies each app, the shared folder, fonts and the
+// Beam SDK into the generated assets tree that every product flavor packages.
+def prepareSuite = tasks.register('prepareSuite') {
+    outputs.dir(generatedRoot)
+    outputs.upToDateWhen { false }
+    doLast {
+        def outRoot = generatedRoot.get().asFile
+        outRoot.deleteDir()
+        outRoot.mkdirs()
+        appSlugs.each { slug ->
+            def assets = new File(outRoot, "assets/${slug}")
+            def resDir = new File(outRoot, "res/${slug}/mipmap-xxxhdpi")
+            assets.mkdirs()
+            resDir.mkdirs()
+
+            copy {
+                from new File(suiteRoot, "apps/${slug}")
+                into new File(assets, "apps/${slug}")
+            }
+            copy {
+                from new File(suiteRoot, 'shared')
+                into new File(assets, 'shared')
+            }
+            if (slug == 'beam') {
+                copy {
+                    from new File(suiteRoot, 'node_modules/rotur-sdk/dist/rotur.global.js')
+                    into new File(assets, 'node_modules/rotur-sdk/dist')
+                }
+            }
+            def icon = new File(suiteRoot, "build/${slug}/icon.png")
+            if (!icon.exists()) icon = new File(suiteRoot, "apps/${slug}/icon.png")
+            if (icon.exists()) {
+                copy {
+                    from icon
+                    into resDir
+                    rename { 'ic_launcher.png' }
+                }
+            }
+        }
+    }
+}
+
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn prepareSuite }
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && (task.name.endsWith('Assets') || task.name.endsWith('Resources'))) {
+        task.dependsOn prepareSuite
+    }
+}
+
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp:3.14.9'
+}

@@ -43,4 +43,9 @@ contextBridge.exposeInMainWorld('roturSuite', {
     lockFolder: (folder) => ipcRenderer.invoke('drive:lockFolder', folder),
     unlockFolder: (folder) => ipcRenderer.invoke('drive:unlockFolder', folder),
   },
+  checker: {
+    load: () => ipcRenderer.invoke('checker:load'),
+    save: (data) => ipcRenderer.invoke('checker:save', data),
+  },
+
 });

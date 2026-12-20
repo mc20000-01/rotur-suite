@@ -21,7 +21,7 @@
 
 .crumb:hover {
   color: var(--text);
-  background: var(--panel-2);
+  background: var(--surface-hover);
 }
 
 .crumb.current {
@@ -38,19 +38,9 @@
   font-size: 13px;
 }
 
-.notice {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 16px;
-  border-color: #4a3d22;
-  background: #1e1a13;
-  flex-wrap: wrap;
-}
 
 .folder-badge {
   background: var(--accent-soft);
-  border-color: #2d3a38;
+  border-color: var(--accent-border);
   color: var(--accent);
 }

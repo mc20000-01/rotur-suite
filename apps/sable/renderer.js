@@ -12,12 +12,13 @@ const state = {
   request: null, // pending new-thread request id
   retryTimer: null,
 };
+let composerChecker = null;
 
 window.NativeShell.boot({
   title: 'Rotur Sable',
   subtitle: 'AI assistant, free every day',
   lead: 'Chat with Sable using your shared Rotur account.',
-  accent: '#e0a54a',
+  accent: '#f2c15a',
   onSignedIn: async () => { build(); connect(); },
   onSignedOut: () => { if (state.retryTimer) clearTimeout(state.retryTimer); },
 });
@@ -122,6 +123,18 @@ function build() {
     input.style.height = 'auto';
     input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
   });
+  if (composerChecker) {
+    composerChecker.destroy();
+    composerChecker = null;
+  }
+  if (window.TextChecker) {
+    composerChecker = window.TextChecker.attach($('input'), {
+      storagePrefix: 'sable.checker',
+      dictionaryKey: 'rotur.checker.dictionary',
+      mode: 'markdown',
+      tiers: { spelling: true, grammar: true, syntax: true },
+    });
+  }
   window.roturSuite.onEvent(handleEvent);
 }
 
@@ -264,6 +277,7 @@ async function sendMessage() {
   const thread = state.active;
   input.value = '';
   input.style.height = 'auto';
+  composerChecker?.refresh();
   const messages = state.messages.get(thread) || [];
   messages.push({ id: nonce, nonce, ts: Date.now(), from: 'you', text, pending: true });
   state.messages.set(thread, messages.sort((a, b) => (a.ts || 0) - (b.ts || 0)));

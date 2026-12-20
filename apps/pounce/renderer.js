@@ -2,12 +2,23 @@ const { $, el, relativeTime, toast, autoRefresh } = window.Suite;
 const API = 'https://api.rotur.dev';
 let tab = 'for-you';
 let query = '';
+let postChecker = null;
+const knownPeople = new Map();
+
+function rememberPerson(person) {
+  const username = person?.username || person?.user;
+  if (!username) return;
+  knownPeople.set(String(username).toLowerCase(), {
+    username,
+    displayName: person.display_name || person.displayName || person.name || undefined,
+  });
+}
 
 window.NativeShell.boot({
   title: 'Rotur Pounce',
   subtitle: 'Microblogging on Rotur',
   lead: 'Read your feed and post on Rotur.',
-  accent: '#e0a54a',
+  accent: '#f2c15a',
   onSignedIn: async () => { build(); await load(); autoRefresh(() => load({ quiet: true })); },
 });
 
@@ -42,6 +53,21 @@ function build() {
   $('search').addEventListener('keydown', (event) => { if (event.key === 'Enter') runSearch(); });
   for (const button of $('tabs').children) {
     button.addEventListener('click', () => { tab = button.dataset.tab; query = ''; $('search').value = ''; load(); });
+  }
+  if (postChecker) {
+    postChecker.destroy();
+    postChecker = null;
+  }
+  if (window.TextChecker && $('post-text')) {
+    postChecker = window.TextChecker.attach($('post-text'), {
+      storagePrefix: 'pounce.checker',
+      dictionaryKey: 'rotur.checker.dictionary',
+      mode: 'plain',
+      tiers: { spelling: true, grammar: true, syntax: false },
+      contextCheck: window.TextChecker.createNameCheck
+        ? window.TextChecker.createNameCheck(() => Array.from(knownPeople.values()))
+        : undefined,
+    });
   }
 }
 
@@ -84,6 +110,7 @@ async function load({ quiet = false } = {}) {
     for (const button of $('tabs').children) button.classList.toggle('active', !query && button.dataset.tab === tab);
     const cards = [];
     for (const post of posts) {
+      rememberPerson(post.author || { username: post.username || post.user });
       const author = post.author?.username || post.user || post.username || 'unknown';
       const display = post.author?.display_name || author;
       const text = post.content || post.text || post.body || '';
@@ -111,6 +138,7 @@ async function load({ quiet = false } = {}) {
     for (const card of cards) feed.append(card);
     if (!cards.length) feed.append(el('div', { class: 'card pad' }, [el('p', { class: 'muted', text: query ? 'No posts match that search.' : 'No posts here yet.' })]));
     status.textContent = query ? `${cards.length} results for “${query}”` : `${cards.length} posts`;
+    postChecker?.recheck();
   } catch (error) {
     status.textContent = String(error?.message || error);
   }
@@ -125,6 +153,7 @@ async function createPost() {
   try {
     await api('/v2/posts', { method: 'POST', body: { content: text, via: 'Pounce' } });
     $('post-text').value = '';
+    postChecker?.refresh();
     toast('Posted.', 'ok');
     await load();
   } catch (error) {

@@ -6,7 +6,7 @@ window.NativeShell.boot({
   title: 'Rotur Authenticator',
   subtitle: 'Two-factor codes kept on this computer',
   lead: 'Store your 2FA secrets in a local encrypted-profile vault and get six-digit codes.',
-  accent: '#7aa2f7',
+  accent: '#8ba4ff',
   onSignedIn: async () => { build(); await loadVault(); },
   onSignedOut: () => { if (timer) clearInterval(timer); timer = null; },
 });

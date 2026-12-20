@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur Place',
   subtitle: 'Shared pixel canvas',
   lead: 'View the shared pixel canvas from place.rotur.dev.',
-  accent: '#57cdac',
+  accent: '#5cd6b0',
   onSignedIn: async () => { build(); load(); autoRefresh(() => load(), 90000); },
 });
 

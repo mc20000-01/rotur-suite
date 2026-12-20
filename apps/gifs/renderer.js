@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur Gifs',
   subtitle: 'GIF search for originChats',
   lead: 'Search and copy GIFs with your shared Rotur account.',
-  accent: '#e07a7a',
+  accent: '#f28ba8',
   onSignedIn: async () => { build(); search(); autoRefresh(() => search(), 90000); },
 });
 

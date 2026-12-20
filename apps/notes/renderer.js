@@ -1,6 +1,8 @@
 const $ = (id) => document.getElementById(id);
 
 const state = { items: [], current: null, dirty: false, password: null };
+let noteChecker = null;
+let notePreview = null;
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -175,6 +177,9 @@ function resetEditor() {
   $('note-body').value = '';
   $('note-encrypt').checked = false;
   $('note-hint').textContent = '';
+  // Clear the checker backdrop and popover so no decrypted text stays visible.
+  noteChecker?.clear();
+  notePreview?.clear();
   renderList();
 }
 
@@ -188,6 +193,8 @@ function fillEditor(note) {
   $('note-encrypt').checked = Boolean(note.encrypted);
   $('note-delete').hidden = !note.id;
   $('note-hint').textContent = note.encrypted ? 'Name and contents are encrypted with your password.' : '';
+  noteChecker?.refresh();
+  notePreview?.refresh();
   renderList();
 }
 
@@ -412,6 +419,29 @@ for (const id of ['note-title', 'note-body']) {
     $('note-hint').textContent = 'Unsaved changes.';
   });
 }
+
+function initEditorTools() {
+  const textarea = $('note-body');
+  if (window.TextChecker) {
+    noteChecker = window.TextChecker.attach(textarea, {
+      storagePrefix: 'notes.checker',
+      dictionaryKey: 'rotur.checker.dictionary',
+      mode: 'markdown',
+      tiers: { spelling: true, grammar: true, syntax: true },
+    });
+  }
+  if (window.NotesMarkdownPreview) {
+    notePreview = window.NotesMarkdownPreview.init({
+      workspace: $('note-workspace'),
+      textarea,
+      pane: $('note-preview-pane'),
+      output: $('note-preview'),
+      toggleButton: $('note-preview-toggle'),
+    });
+  }
+}
+
+initEditorTools();
 
 (async function init() {
   try {

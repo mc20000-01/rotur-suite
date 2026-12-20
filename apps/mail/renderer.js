@@ -7,6 +7,32 @@ const state = {
   selected: null,
   meta: null,
 };
+let composeChecker = null;
+
+function knownPeople() {
+  const people = [];
+  const add = (person) => {
+    if (!person) return;
+    if (typeof person === 'string') {
+      people.push({ username: person.replace(/^@/, '') });
+      return;
+    }
+    people.push(person);
+  };
+  add(state.profile);
+  add(state.meta);
+  if (state.selected) {
+    add(state.selected.from);
+    add(state.selected.to);
+  }
+  for (const item of state.items || []) {
+    add(item.from);
+    add(item.to);
+  }
+  const rawTo = ($('compose-to')?.value || '').trim().replace(/^@/, '');
+  if (rawTo) people.push({ username: rawTo });
+  return people;
+}
 
 const BOXES = [
   { id: 'inbox', label: 'Inbox' },
@@ -146,6 +172,7 @@ function composeTo(to, subject) {
   $('compose-body').value = '';
   $('compose-error').hidden = true;
   $('compose-modal').hidden = false;
+  composeChecker?.refresh();
   $('compose-body').focus();
 }
 
@@ -164,6 +191,7 @@ async function sendCompose() {
   try {
     await mail('POST', '/rmails', { to, subject, body });
     $('compose-modal').hidden = true;
+    composeChecker?.clear();
     toast('rMail sent.', 'ok');
     if (state.box === 'sent') await loadList();
     await loadMeta();
@@ -188,7 +216,19 @@ async function signedIn() {
 
 $('compose').addEventListener('click', () => composeTo('', ''));
 $('refresh').addEventListener('click', () => { loadMeta(); loadList(); });
-$('compose-cancel').addEventListener('click', () => { $('compose-modal').hidden = true; });
+$('compose-cancel').addEventListener('click', () => { $('compose-modal').hidden = true; composeChecker?.clear(); });
 $('compose-send').addEventListener('click', sendCompose);
+
+if (window.TextChecker) {
+  composeChecker = window.TextChecker.attach($('compose-body'), {
+    storagePrefix: 'mail.checker',
+    dictionaryKey: 'rotur.checker.dictionary',
+    mode: 'plain',
+    tiers: { spelling: true, grammar: true, syntax: false },
+    contextCheck: window.TextChecker.createNameCheck
+      ? window.TextChecker.createNameCheck(knownPeople)
+      : undefined,
+  });
+}
 
 window.SuiteAuth.init({ onSignedIn: async () => { await signedIn(); window.SuitePermissions.render(); } });

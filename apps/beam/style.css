@@ -2,7 +2,7 @@
 .beam-h2 { font-size: 13px; padding: 12px 12px 0; }
 .beam-select {
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
   font: inherit;

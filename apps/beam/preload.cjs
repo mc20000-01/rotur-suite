@@ -17,4 +17,9 @@ contextBridge.exposeInMainWorld('roturSuite', {
   beam: {
     save: (name, bytes) => ipcRenderer.invoke('beam:save', name, bytes),
   },
+  checker: {
+    load: () => ipcRenderer.invoke('checker:load'),
+    save: (data) => ipcRenderer.invoke('checker:save', data),
+  },
+
 });

@@ -17,4 +17,9 @@ contextBridge.exposeInMainWorld('roturSuite', {
   gate: {
     request: (method, path, params) => ipcRenderer.invoke('gate:request', method, path, params),
   },
+  checker: {
+    load: () => ipcRenderer.invoke('checker:load'),
+    save: (data) => ipcRenderer.invoke('checker:save', data),
+  },
+
 });

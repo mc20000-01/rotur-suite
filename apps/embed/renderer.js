@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur Embed',
   subtitle: 'Rotur widgets for your website',
   lead: 'Inspect comment threads, polls and reactions from Rotur Embed.',
-  accent: '#57cdac',
+  accent: '#5cd6b0',
   onSignedIn: async () => { build(); },
 });
 

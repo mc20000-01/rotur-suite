@@ -115,22 +115,17 @@ window.SuiteAuth = (function () {
     }
   }
 
-  function mix(hex, into, amount) {
-    const parse = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
-    const [r1, g1, b1] = parse(hex);
-    const [r2, g2, b2] = parse(into);
-    const blend = (a, b) => Math.round(a * amount + b * (1 - amount)).toString(16).padStart(2, '0');
-    return `#${blend(r1, r2)}${blend(g1, g2)}${blend(b1, b2)}`;
-  }
+  const DEFAULT_ACCENT = '#c9a8e8';
 
   function applyAccent(hex) {
-    const accent = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '#57cdac';
+    const accent = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : DEFAULT_ACCENT;
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(accent.slice(i, i + 2), 16));
     const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     const root = document.documentElement.style;
     root.setProperty('--accent', accent);
-    root.setProperty('--accent-ink', luminance > 0.6 ? '#111' : '#fff');
-    root.setProperty('--accent-soft', mix(accent, '#191919', 0.14));
+    root.setProperty('--accent-ink', luminance > 0.55 ? '#0a0a0c' : '#ffffff');
+    root.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.12)`);
+    root.setProperty('--accent-border', `rgba(${r}, ${g}, ${b}, 0.28)`);
   }
 
   // Called with the cached /v3/me payload so every app can dress in the account's colours.
@@ -148,7 +143,7 @@ window.SuiteAuth = (function () {
 
   async function init(options) {
     handlers = options || {};
-    applyAccent('#57cdac');
+    applyAccent(DEFAULT_ACCENT);
 
     $('start-signin')?.addEventListener('click', beginSignIn);
     $('cancel-signin')?.addEventListener('click', cancelSignIn);
@@ -210,6 +205,50 @@ window.SuiteAuth = (function () {
     applyAccent,
     reloadProfile,
   };
+})();
+
+/* ---------- shared Lucide icon renderer (used by every app) ---------- */
+window.SuiteIcons = (function () {
+  let queued = false;
+
+  function render() {
+    if (!window.lucide || typeof window.lucide.createIcons !== 'function') return;
+    if (!document.querySelector('i[data-lucide]')) return;
+    try {
+      window.lucide.createIcons();
+    } catch {
+      /* keep the rest of the page working */
+    }
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      render();
+    });
+  }
+
+  function observe() {
+    render();
+    if (window.MutationObserver) {
+      const observer = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          if (mutation.addedNodes && mutation.addedNodes.length) {
+            schedule();
+            return;
+          }
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+
+  return { render, schedule };
 })();
 
 /* ---------- shared helpers used by every app's renderer ---------- */

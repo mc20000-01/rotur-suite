@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; connect-src https://beam.rotur.dev wss://beam.rotur.dev https://api.rotur.dev wss://api.rotur.dev; font-src 'self'; media-src 'self' blob:"
@@ -108,6 +109,8 @@
     </div>
 
     <script src="../../node_modules/rotur-sdk/dist/rotur.global.js"></script>
+    <script src="../../shared/vendor/lucide.min.js" defer></script>
+    <script src="../../shared/android-bridge.js" defer></script>
     <script src="../../shared/app.js" defer></script>
     <script src="renderer.js" defer></script>
   </body>

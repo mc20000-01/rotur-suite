@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur devFund',
   subtitle: 'Crowdfund apps and features',
   lead: 'See funded petitions and track progress on devFund.',
-  accent: '#e0a54a',
+  accent: '#f2c15a',
   onSignedIn: async () => { build(); await connect(); autoRefresh(() => load(), 90000); },
 });
 

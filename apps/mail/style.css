@@ -27,8 +27,8 @@
   justify-content: space-between;
   gap: 8px;
 }
-.mailbox-btn:hover { background: var(--panel-2); color: var(--text); }
-.mailbox-btn.active { background: var(--panel-2); color: var(--text); font-weight: 600; }
+.mailbox-btn:hover { background: var(--surface-hover); color: var(--text); }
+.mailbox-btn.active { background: var(--surface-hover); color: var(--text); font-weight: 600; }
 .mailbox-btn .count { color: var(--dim); font-size: 11px; }
 
 .mail-list-card { padding: 0; overflow: hidden; max-height: 62vh; overflow-y: auto; }

@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur originChats',
   subtitle: 'Self-hosted chat you can customise',
   lead: 'Look up an originChats server and see its details.',
-  accent: '#57cdac',
+  accent: '#5cd6b0',
   onSignedIn: async () => { build(); load(DEFAULT_SERVER); autoRefresh(() => load($('server')?.value.trim() || DEFAULT_SERVER), 90000); },
 });
 

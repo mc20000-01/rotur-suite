@@ -13,4 +13,9 @@ contextBridge.exposeInMainWorld('roturSuite', {
   token: () => ipcRenderer.invoke('auth:token'),
   permissions: () => ipcRenderer.invoke('permissions:check'),
   service: (request) => ipcRenderer.invoke('service:call', request),
+  checker: {
+    load: () => ipcRenderer.invoke('checker:load'),
+    save: (data) => ipcRenderer.invoke('checker:save', data),
+  },
+
 });

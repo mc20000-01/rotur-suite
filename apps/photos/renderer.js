@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur Photos',
   subtitle: 'Photos kept with your Rotur account',
   lead: 'View photos and albums saved to your Rotur account.',
-  accent: '#57cdac',
+  accent: '#5cd6b0',
   onSignedIn: async () => { build(); await load(); autoRefresh(() => load(), 90000); },
 });
 

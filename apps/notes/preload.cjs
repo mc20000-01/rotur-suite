@@ -23,4 +23,9 @@ contextBridge.exposeInMainWorld('roturSuite', {
     unlock: (password) => ipcRenderer.invoke('notes:unlock', password),
     lock: (password) => ipcRenderer.invoke('notes:lock', password),
   },
+  checker: {
+    load: () => ipcRenderer.invoke('checker:load'),
+    save: (data) => ipcRenderer.invoke('checker:save', data),
+  },
+
 });

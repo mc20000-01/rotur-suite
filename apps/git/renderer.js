@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur GIT',
   subtitle: 'Git repository hosting',
   lead: 'Browse and search repositories hosted on git.rotur.dev.',
-  accent: '#e0a54a',
+  accent: '#f2c15a',
   onSignedIn: async () => { build(); search(); autoRefresh(() => search(), 90000); },
 });
 

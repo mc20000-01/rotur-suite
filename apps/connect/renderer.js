@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur Connect',
   subtitle: 'Remote access to your computers',
   lead: 'Check your Connect session and devices.',
-  accent: '#7aa2f7',
+  accent: '#8ba4ff',
   onSignedIn: async () => { build(); await load(); },
 });
 

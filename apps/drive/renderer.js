@@ -258,9 +258,37 @@ async function openItem(item) {
 }
 
 let editorItem = null;
+let driveChecker = null;
+
+function destroyDriveChecker() {
+  if (!driveChecker) return;
+  driveChecker.clear();
+  driveChecker.destroy();
+  driveChecker = null;
+}
+
+function attachDriveChecker(item) {
+  destroyDriveChecker();
+  if (!window.TextChecker) return;
+  const name = String(item?.name || '').toLowerCase();
+  const isMarkdown = /\.(md|markdown|mdx)$/.test(name);
+  driveChecker = window.TextChecker.attach($('editor-body'), {
+    storagePrefix: 'drive.checker',
+    dictionaryKey: 'rotur.checker.dictionary',
+    mode: isMarkdown ? 'markdown' : 'plain',
+    tiers: { spelling: true, grammar: true, syntax: isMarkdown },
+  });
+}
+
+function closeEditor() {
+  destroyDriveChecker();
+  $('editor-modal').hidden = true;
+  editorItem = null;
+}
 
 async function openEditor(item) {
   editorItem = item;
+  destroyDriveChecker();
   $('editor-title').textContent = `Edit: ${item.name}`;
   $('editor-body').value = 'Loading…';
   $('editor-modal').hidden = false;
@@ -292,12 +320,12 @@ async function openEditor(item) {
     $('editor-body').value = '';
     window.alert(String(error?.message || error));
   }
+  if (editorItem !== item) return;
+  attachDriveChecker(item);
+  driveChecker?.refresh();
 }
 
-$('editor-cancel').addEventListener('click', () => {
-  $('editor-modal').hidden = true;
-  editorItem = null;
-});
+$('editor-cancel').addEventListener('click', closeEditor);
 
 $('editor-save').addEventListener('click', async () => {
   if (!editorItem) return;
@@ -306,8 +334,7 @@ $('editor-save').addEventListener('click', async () => {
   button.disabled = true;
   try {
     await window.roturSuite.drive.saveText(editorItem.name, body, state.path);
-    $('editor-modal').hidden = true;
-    editorItem = null;
+    closeEditor();
     await load(state.path);
   } catch (error) {
     window.alert(String(error?.message || error));

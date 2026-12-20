@@ -51,6 +51,7 @@ dist/
 out/
 release/
 *.AppImage
+*.apk
 *.AppImage.zsync
 *.blockmap
 *.snap
@@ -81,3 +82,9 @@ out.md
 build/src/
 apps/*/webdist/
 data.md
+
+# ---------- Android build output ----------
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

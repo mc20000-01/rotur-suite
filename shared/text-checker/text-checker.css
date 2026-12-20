@@ -1,0 +1,174 @@
+/* Shared text checker styles: backdrop, wavy underlines, popover, toggle chips. */
+
+.tc-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.tc-wrap > .tc-input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--text, #e5e5e5);
+}
+
+.tc-wrap > .tc-input::placeholder {
+  color: var(--dim, var(--muted, #8a8a93)) !important;
+  -webkit-text-fill-color: var(--dim, var(--muted, #8a8a93)) !important;
+  opacity: 1;
+}
+
+.tc-wrap > .tc-input::selection {
+  background: rgba(59, 130, 246, 0.28);
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.tc-backdrop {
+  position: absolute;
+  z-index: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  user-select: none;
+  background: transparent;
+  color: var(--text, #e5e5e5);
+}
+
+/* Short, dense wavy marks drawn with a repeating SVG wave. */
+.tc-mark {
+  text-decoration: none;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 3px 3px;
+}
+
+.tc-mark.tc-spelling {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' viewBox='0 0 3 3'%3E%3Cpath d='M0 2.25 Q0.75 0.95 1.5 2.25 T3 2.25' fill='none' stroke='%23ef4444' stroke-width='1.05' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.tc-mark.tc-grammar {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' viewBox='0 0 3 3'%3E%3Cpath d='M0 2.25 Q0.75 0.95 1.5 2.25 T3 2.25' fill='none' stroke='%233b82f6' stroke-width='1.05' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.tc-mark.tc-syntax {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' viewBox='0 0 3 3'%3E%3Cpath d='M0 2.25 Q0.75 0.95 1.5 2.25 T3 2.25' fill='none' stroke='%2322c55e' stroke-width='1.05' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.tc-mark.tc-context {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' viewBox='0 0 3 3'%3E%3Cpath d='M0 2.25 Q0.75 0.95 1.5 2.25 T3 2.25' fill='none' stroke='%23a855f7' stroke-width='1.05' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Toggle chips */
+
+.tc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  border-radius: 999px;
+  border: 1px solid var(--border, #3a3a42);
+  background: var(--surface, transparent);
+  color: var(--text, #e5e5e5);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tc-chip:hover {
+  background: var(--surface-hover, rgba(255, 255, 255, 0.06));
+}
+
+.tc-chip[aria-pressed="true"] {
+  border-color: var(--accent-border, var(--border, #555));
+  background: var(--accent-soft, transparent);
+}
+
+.tc-chip.is-off {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* Click popover */
+
+.tc-popover {
+  position: fixed;
+  z-index: 9999;
+  min-width: 180px;
+  max-width: 300px;
+  padding: 10px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border, #3a3a42);
+  background: var(--surface, #1c1c22);
+  color: var(--text, #e5e5e5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font: 12px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.tc-popover[hidden] {
+  display: none;
+}
+
+.tc-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #a1a1aa);
+}
+
+.tc-pop-msg {
+  margin: 0 0 8px;
+}
+
+.tc-pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tc-pop-fix,
+.tc-pop-action {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #3a3a42);
+  background: transparent;
+  color: var(--text, #e5e5e5);
+  cursor: pointer;
+  text-align: left;
+}
+
+.tc-pop-fix {
+  background: var(--accent-soft, rgba(201, 168, 232, 0.14));
+  border-color: var(--accent-border, rgba(201, 168, 232, 0.3));
+}
+
+.tc-pop-fix:hover,
+.tc-pop-action:hover {
+  background: var(--surface-hover, rgba(255, 255, 255, 0.08));
+}

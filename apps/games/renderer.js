@@ -5,7 +5,7 @@ window.NativeShell.boot({
   title: 'Rotur Games',
   subtitle: 'Board games against friends',
   lead: 'Connect to live Rotur Games matches.',
-  accent: '#9a7ad6',
+  accent: '#c9a8e8',
   onSignedIn: async () => { build(); await connect(); },
 });
 

@@ -19,4 +19,9 @@ contextBridge.exposeInMainWorld('roturSuite', {
   svcBinary: (request) => ipcRenderer.invoke('svc:binary', request),
   invoke: (channel, payload) => ipcRenderer.invoke('app:invoke', channel, payload),
   onEvent: (cb) => ipcRenderer.on('app:event', (_event, msg) => cb(msg)),
+  checker: {
+    load: () => ipcRenderer.invoke('checker:load'),
+    save: (data) => ipcRenderer.invoke('checker:save', data),
+  },
+
 });

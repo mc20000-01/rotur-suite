@@ -1,7 +1,7 @@
 /* Shared native app shell: builds the sign-in screen and app frame so each
    app's index.html and renderer stay small. Depends on shared/app.js. */
 window.NativeShell = (function () {
-  function boot({ title, subtitle, lead, icon = 'icon.png', accent = '#57cdac', onSignedIn, onSignedOut }) {
+  function boot({ title, subtitle, lead, icon = 'icon.png', accent = '#c9a8e8', onSignedIn, onSignedOut }) {
     document.body.innerHTML = `
     <section id="view-signin" class="signin-screen" hidden>
       <div class="card signin">

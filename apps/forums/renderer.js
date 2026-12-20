@@ -1,11 +1,22 @@
 const { $, el, relativeTime, toast, autoRefresh } = window.Suite;
 const ORIGIN = 'https://forums.rotur.dev';
+let bodyChecker = null;
+const knownPeople = new Map();
+
+function rememberPerson(person) {
+  const username = person?.username || person?.user;
+  if (!username) return;
+  knownPeople.set(String(username).toLowerCase(), {
+    username,
+    displayName: person.display_name || person.displayName || person.name || undefined,
+  });
+}
 
 window.NativeShell.boot({
   title: 'Rotur Forums',
   subtitle: 'Community forums with voting',
   lead: 'Browse communities, read posts and join the discussion.',
-  accent: '#7aa2f7',
+  accent: '#8ba4ff',
   onSignedIn: async () => { build(); await connect(); autoRefresh(() => loadFeed(), 90000); },
 });
 
@@ -30,6 +41,21 @@ function build() {
     <p class="muted small" id="status"></p>`;
   $('refresh').addEventListener('click', loadFeed);
   $('create').addEventListener('click', createPost);
+  if (bodyChecker) {
+    bodyChecker.destroy();
+    bodyChecker = null;
+  }
+  if (window.TextChecker && $('body')) {
+    bodyChecker = window.TextChecker.attach($('body'), {
+      storagePrefix: 'forums.checker',
+      dictionaryKey: 'rotur.checker.dictionary',
+      mode: 'plain',
+      tiers: { spelling: true, grammar: true, syntax: false },
+      contextCheck: window.TextChecker.createNameCheck
+        ? window.TextChecker.createNameCheck(() => Array.from(knownPeople.values()))
+        : undefined,
+    });
+  }
 }
 
 async function api(path, options = {}) {
@@ -64,6 +90,7 @@ async function loadFeed() {
     const posts = data.posts || [];
     $('status').textContent = `${posts.length} posts`;
     for (const post of posts) {
+      rememberPerson(post.author || { username: post.username });
       const author = post.author?.username || post.username || 'unknown';
       const community = post.community?.title || post.community?.name || post.community || '';
       const card = el('div', { class: 'card item' }, [
@@ -83,6 +110,7 @@ async function loadFeed() {
       feed.append(card);
     }
     if (!posts.length) feed.append(el('div', { class: 'card pad' }, [el('p', { class: 'muted', text: 'No posts yet.' })]));
+    bodyChecker?.recheck();
   } catch (error) {
     $('status').textContent = String(error?.message || error);
   }
@@ -107,6 +135,7 @@ async function createPost() {
     });
     $('title').value = '';
     $('body').value = '';
+    bodyChecker?.refresh();
     toast('Posted.', 'ok');
     await loadFeed();
   } catch (error) { toast(String(error?.message || error), 'error'); }
@@ -116,6 +145,8 @@ async function showComments(post) {
   try {
     const data = await api(`/api/posts/${encodeURIComponent(post.id)}/comments`);
     const comments = Array.isArray(data) ? data : (data.comments || []);
+    for (const comment of comments) rememberPerson(comment.author || { username: comment.username });
+    bodyChecker?.recheck();
     const box = el('div', { class: 'card pad' }, [
       el('div', { class: 'row-between' }, [
         el('strong', { text: `Comments on ${post.title || post.id}` }),

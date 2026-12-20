@@ -4,7 +4,7 @@ window.NativeShell.boot({
   title: 'Rotur Reel',
   subtitle: 'Watch videos together in sync',
   lead: 'Join a Reel watch room with your Rotur account.',
-  accent: '#e07a7a',
+  accent: '#f28ba8',
   onSignedIn: async () => { build(); connect(); },
 });
 

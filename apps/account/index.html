@@ -1,13 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; font-src 'self'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; worker-src 'self'; font-src 'self'"
     />
     <title>Rotur Account</title>
     <link rel="stylesheet" href="../../shared/theme.css" />
+    <link rel="stylesheet" href="../../shared/text-checker/text-checker.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -98,7 +100,7 @@
               <h3>Permissions</h3>
               <div class="chips" id="permission-chips"></div>
               <a class="fineprint block" href="https://rotur.dev/account/apps" data-external>
-                Manage or revoke access on Rotur →
+                Manage or revoke access on Rotur <i data-lucide="arrow-right"></i>
               </a>
             </div>
 
@@ -122,11 +124,119 @@
               <pre id="response-body" class="response-body">Sign in and send a request.</pre>
             </div>
           </div>
+
+          <div class="card spelling-help" id="spelling-help">
+            <div class="spell-head">
+              <div>
+                <h3>Spelling help</h3>
+                <p class="muted small">
+                  Your personal words and custom corrections. Saved on this device and shared by
+                  every Rotur Suite app.
+                </p>
+              </div>
+            </div>
+
+            <div class="spell-test-block">
+              <label class="label" for="spell-test">Test a word or sentence</label>
+              <textarea
+                id="spell-test"
+                class="spell-test-input"
+                rows="2"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="Type here to test the checker. Click an underlined word for fixes."
+              ></textarea>
+              <p class="muted small">
+                Click an underlined word for fixes. Spelling issues also offer Ignore and Add to dictionary.
+              </p>
+            </div>
+
+            <div class="spell-auto">
+              <h4>Auto-apply while typing</h4>
+              <p class="muted small">Shared by every Rotur Suite editor.</p>
+              <label class="spell-check">
+                <input type="checkbox" id="auto-capitalize" />
+                <span>
+                  <strong>Auto-capitalize sentences</strong>
+                  <small>Capitalizes the first letter after . ! ? with spaces or newlines, and at paragraph starts.</small>
+                </span>
+              </label>
+              <label class="spell-check">
+                <input type="checkbox" id="auto-capitalize-i" />
+                <span>
+                  <strong>Auto-capitalize “I”</strong>
+                  <small>Changes i to I (also i'm, i've, i'll, i'd) after a space, newline or punctuation.</small>
+                </span>
+              </label>
+              <label class="spell-check">
+                <input type="checkbox" id="auto-close-pairs" />
+                <span>
+                  <strong>Auto-close brackets and quotes</strong>
+                  <small>Adds the closing bracket or quote for ( [ {{ " ' ` and wraps selected text.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="spell-columns">
+              <div class="spell-column">
+                <h4>Personal words</h4>
+                <p class="muted small">
+                  Words the checker should never flag. Good for names, projects and jargon.
+                </p>
+                <form class="spell-form" id="dict-word-form">
+                  <input
+                    id="dict-word-input"
+                    placeholder="e.g. Rotur"
+                    maxlength="64"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button class="btn accent small" type="submit">Add word</button>
+                </form>
+                <ul class="spell-list" id="dict-word-list"></ul>
+                <p class="empty small muted" id="dict-word-empty">No personal words yet.</p>
+              </div>
+
+              <div class="spell-column">
+                <h4>Custom corrections</h4>
+                <p class="muted small">
+                  Misspellings you make often, mapped to the right word. Checked before the normal
+                  spelling rules, even if the dictionary would accept the word.
+                </p>
+                <form class="spell-form spell-form-fix" id="dict-fix-form">
+                  <input
+                    id="dict-fix-from"
+                    placeholder="misspelling"
+                    maxlength="64"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <span class="spell-arrow" aria-hidden="true">→</span>
+                  <input
+                    id="dict-fix-to"
+                    placeholder="correction"
+                    maxlength="64"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button class="btn accent small" type="submit">Add fix</button>
+                </form>
+                <ul class="spell-list" id="dict-fix-list"></ul>
+                <p class="empty small muted" id="dict-fix-empty">No custom corrections yet.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
 
+    <script src="../../shared/vendor/lucide.min.js" defer></script>
+    <script src="../../shared/android-bridge.js" defer></script>
+
     <script src="../../shared/app.js" defer></script>
+    <script src="../../shared/text-checker/editor-overlay.js" defer></script>
+    <script src="../../shared/text-checker/text-checker.js" defer></script>
+    <script src="spelling.js" defer></script>
     <script src="renderer.js" defer></script>
   </body>
 </html>
