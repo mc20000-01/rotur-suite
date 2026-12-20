@@ -1,6 +1,7 @@
 // Rotur Drive — a Rotur app: its files live in the account's originOS file system.
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import path from 'node:path';
+import fs from 'node:fs';
 import { spawn, execSync } from 'node:child_process';
 import { runBackup, listBackups, restoreBackup, deleteBackup, loadSettings, saveSettings } from './drive-backup.mjs';
 import { allEntries } from '../../shared/ofsf.mjs';
@@ -39,6 +40,69 @@ app.setPath('userData', path.join(app.getPath('appData'), 'Rotur Drive'));
 
 let window = null;
 const NOGUI = process.argv.includes('--nogui');
+
+function readProcStat(pid) {
+  const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+  const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ');
+  return { ppid: Number(fields[1]), startTime: Number(fields[19]) };
+}
+
+// Stop older background (--nogui) drive instances and their mount helpers,
+// so only the newest background instance runs.
+async function stopOlderBackgroundDrives() {
+  const ancestors = new Set([process.pid]);
+  let pid = process.ppid;
+  for (let i = 0; i < 32 && pid > 1; i++) {
+    ancestors.add(pid);
+    try { pid = readProcStat(pid).ppid; } catch { break; }
+  }
+  const selfStart = (() => { try { return readProcStat(process.pid).startTime; } catch { return Infinity; } })();
+
+  const targets = new Map(); // pid -> { wrapper, ppid }
+  const children = new Map(); // ppid -> [pid]
+  let entries = [];
+  try { entries = fs.readdirSync('/proc'); } catch { return; }
+  for (const name of entries) {
+    if (!/^\d+$/.test(name)) continue;
+    const p = Number(name);
+    let cmd = '';
+    let stat;
+    try {
+      cmd = fs.readFileSync(`/proc/${p}/cmdline`, 'utf8').replace(/\0/g, ' ').trim();
+      stat = readProcStat(p);
+    } catch { continue; }
+    if (!children.has(stat.ppid)) children.set(stat.ppid, []);
+    children.get(stat.ppid).push(p);
+    if (ancestors.has(p)) continue;
+    if (!cmd.includes('rotur-drive') || !cmd.includes('--nogui')) continue;
+    if (stat.startTime >= selfStart) continue;
+    targets.set(p, { cmd, wrapper: cmd.includes('AppImage') });
+  }
+  if (!targets.size) return;
+
+  // Add mount helper children of the old instances.
+  for (const p of [...targets.keys()]) {
+    for (const c of children.get(p) || []) {
+      try {
+        const cmd = fs.readFileSync(`/proc/${c}/cmdline`, 'utf8').replace(/\0/g, ' ');
+        if (cmd.includes('mount-rotur.mjs')) targets.set(c, { cmd, wrapper: false });
+      } catch {}
+    }
+  }
+
+  // Stop the Electron process first, then the AppImage wrapper.
+  const ordered = [...targets.entries()].sort((a, b) => Number(a[1].wrapper) - Number(b[1].wrapper));
+  for (const [p] of ordered) { try { process.kill(p, 'SIGTERM'); } catch {} }
+
+  const deadline = Date.now() + 4000;
+  while (Date.now() < deadline) {
+    const alive = ordered.filter(([p]) => { try { process.kill(p, 0); return true; } catch { return false; } });
+    if (!alive.length) return;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  for (const [p] of ordered) { try { process.kill(p, 'SIGKILL'); } catch {} }
+  await new Promise((r) => setTimeout(r, 200));
+}
 
 function createWindow() {
   window = new BrowserWindow({
@@ -155,10 +219,17 @@ ipcMain.handle('drive:lockFolder', (_event, folder) => lockFolder(folder));
 ipcMain.handle('drive:unlockFolder', (_event, folder) => unlockFolder(folder));
 ipcMain.handle('drive:readBytes', (_event, id, folder) => readDriveFileBytes(id, folder));
 ipcMain.handle('drive:saveText', (_event, name, content, folder) => saveTextFile(name, content, folder));
-const gotLock = process.env.ROTUR_TEST === '1' ? true : app.requestSingleInstanceLock();
-if (!gotLock) {
-  app.quit();
-} else {
+async function acquireSingleInstance() {
+  if (process.env.ROTUR_TEST === '1') return true;
+  if (NOGUI) await stopOlderBackgroundDrives();
+  return app.requestSingleInstanceLock();
+}
+
+acquireSingleInstance().then((gotLock) => {
+  if (!gotLock) {
+    app.quit();
+    return;
+  }
   if (process.env.ROTUR_TEST !== '1') app.on('second-instance', () => {
     if (!window) createWindow();
     else {
@@ -186,6 +257,10 @@ if (!gotLock) {
       // headless: mount and stay alive, no window
       const script = path.join(dirname, 'mount-rotur.mjs');
       const mount = path.join(process.env.HOME || '', 'RoturDrive');
+      // clean a stale mountpoint left by an older background instance
+      try { execSync('fusermount -u -z ' + JSON.stringify(mount), { stdio: 'ignore' }); } catch {}
+      try { execSync('rm -rf ' + JSON.stringify(mount), { stdio: 'ignore' }); } catch {}
+      try { execSync('mkdir -p ' + JSON.stringify(mount), { stdio: 'ignore' }); } catch {}
       try { spawn('node', [script, mount], { detached: true, stdio: 'ignore' }).unref(); } catch {}
       return;
     }
@@ -196,7 +271,7 @@ app.on('window-all-closed', () => {
     // keep running in background (like Google Drive) so the mount stays alive
     // quit only via the menu/quit action
   });
-}
+});
 
 process.on("SIGINT", () => app.quit());
 process.on("SIGTERM", () => app.quit());

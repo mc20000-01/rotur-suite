@@ -369,10 +369,12 @@ fuse.mount((err) => {
   console.log('Rotur Drive mounted at ' + MOUNT);
   console.log('Password file:', PWFILE, password() ? '(unlocked)' : '(locked)');
 });
-process.once('SIGINT', () => {
+function shutdown() {
   fuse.unmount((err) => {
     if (err) console.error('unmount failed', err);
     else console.log('unmounted');
     process.exit(0);
   });
-});
+}
+process.once('SIGINT', shutdown);
+process.once('SIGTERM', shutdown);
